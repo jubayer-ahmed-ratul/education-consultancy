@@ -86,9 +86,9 @@ const NAV_GROUPS: NavGroup[] = [
     ],
   },
   {
-    title: 'Site Page',
+    title: 'Content Manage',
     items: [
-      { to: '/admin/cms/pages', label: 'Pages CMS', icon: FileText, permission: 'content:manage' },
+      { to: '/admin/cms/pages', label: 'Content Manage', icon: FileText, permission: 'content:manage' },
       { to: '/admin/cms/blogs', label: 'Blogs', icon: BookOpen, permission: 'content:manage' },
       { to: '/admin/cms/events', label: 'Events', icon: Calendar, permission: 'content:manage' },
       { to: '/admin/cms/success-stories', label: 'Success Stories', icon: Award, permission: 'content:manage' },

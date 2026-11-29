@@ -2,8 +2,10 @@ import { useEffect, useState, type FormEvent } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import {
   ArrowDown,
+  ArrowLeft,
   ArrowUp,
   ChevronRight,
+  Edit3,
   Plus,
   RefreshCw,
   Save,
@@ -22,13 +24,48 @@ import { apiRequest } from '../../lib/api-client';
 import { queryKeys } from '../../lib/query-keys';
 
 const PAGE_TABS = [
-  { key: 'hero-content', label: 'Hero Banner' },
-  { key: 'hero-stats', label: 'Hero Stats' },
-  { key: 'about', label: 'Homepage About' },
-  { key: 'about-page', label: 'About Page' },
-  { key: 'contact-page', label: 'Contact & Map' },
-  { key: 'success-stories-page', label: 'Stories Page' },
-  { key: 'gallery/settings', label: 'Gallery Header' },
+  {
+    key: 'hero-content',
+    label: 'Hero Banner',
+    description: 'Home landing hero headline, subheading, description, and background slides.',
+    group: 'Home Page',
+  },
+  {
+    key: 'hero-stats',
+    label: 'Hero Stats',
+    description: 'Four animated impact counter cards displayed in the Home hero.',
+    group: 'Home Page',
+  },
+  {
+    key: 'about',
+    label: 'Homepage About',
+    description: 'Home page About StudySphere section, paragraphs, and 3-photo collage.',
+    group: 'Home Page',
+  },
+  {
+    key: 'about-page',
+    label: 'About Us Page',
+    description: 'Company overview, impact counters, Founder message, Management team & core values.',
+    group: 'Public Pages',
+  },
+  {
+    key: 'contact-page',
+    label: 'Contact & Map',
+    description: 'Dhaka office address, phone numbers, WhatsApp, hours & Google Map Embed URL.',
+    group: 'Public Pages',
+  },
+  {
+    key: 'success-stories-page',
+    label: 'Success Stories Page',
+    description: 'Success Stories page hero title, subtitle, CTA banner, and SEO metadata.',
+    group: 'Public Pages',
+  },
+  {
+    key: 'gallery/settings',
+    label: 'Gallery Header',
+    description: 'Photo gallery page heading, description, and call-to-action button.',
+    group: 'Public Pages',
+  },
 ] as const;
 
 const SETTINGS_TABS = [
@@ -64,9 +101,11 @@ export default function CmsSettingsPage({ mode = 'settings' }: { mode?: 'pages' 
   const { addToast } = useToast();
   const queryClient = useQueryClient();
   const [activeTab, setActiveTab] = useState<SingletonKey>(tabs[0].key);
+  const [editingPageItem, setEditingPageItem] = useState<boolean>(false);
 
   useEffect(() => {
     setActiveTab(mode === 'pages' ? PAGE_TABS[0].key : SETTINGS_TABS[0].key);
+    setEditingPageItem(false);
   }, [mode]);
   const [jsonText, setJsonText] = useState('{}');
   const [originalText, setOriginalText] = useState('{}');
@@ -173,41 +212,94 @@ export default function CmsSettingsPage({ mode = 'settings' }: { mode?: 'pages' 
   return (
     <div className="space-y-5">
       <Helmet>
-        <title>{mode === 'pages' ? 'Pages CMS' : 'Site Settings'} — StudySphere Admin</title>
+        <title>{mode === 'pages' ? 'Content Manage' : 'Site Settings'} — StudySphere Admin</title>
       </Helmet>
 
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div className="space-y-1">
           <div className="flex items-center gap-1.5 text-xs font-medium text-gray-500">
-            <span>{mode === 'pages' ? 'Site Page' : 'Site Settings'}</span>
+            <span>{mode === 'pages' ? 'Content Manage' : 'Site Settings'}</span>
             <ChevronRight className="h-3.5 w-3.5 text-gray-400" />
             <span className="text-gray-900">
-              {mode === 'pages' ? 'Pages CMS' : 'Global Settings'}
+              {mode === 'pages'
+                ? editingPageItem
+                  ? PAGE_TABS.find((t) => t.key === activeTab)?.label
+                  : 'All Page Sections'
+                : 'Global Settings'}
             </span>
           </div>
           <h1 className="text-2xl font-bold tracking-tight text-gray-950">
-            {mode === 'pages' ? 'Site Pages & Sections' : 'Global Site Settings'}
+            {mode === 'pages' ? 'Content Manage' : 'Global Site Settings'}
           </h1>
         </div>
-        <Button
-          variant="secondary"
-          size="sm"
-          onClick={() => revalidateMutation.mutate()}
-          disabled={revalidateMutation.isPending}
-        >
-          <RefreshCw className="h-3.5 w-3.5 text-teal-600" />
-          {revalidateMutation.isPending ? 'Purging...' : 'Purge All Cache'}
-        </Button>
+        <div className="flex items-center gap-2">
+          {mode === 'pages' && editingPageItem && (
+            <Button
+              variant="secondary"
+              size="sm"
+              onClick={() => setEditingPageItem(false)}
+            >
+              <ArrowLeft className="h-3.5 w-3.5" /> Back to List
+            </Button>
+          )}
+          <Button
+            variant="secondary"
+            size="sm"
+            onClick={() => revalidateMutation.mutate()}
+            disabled={revalidateMutation.isPending}
+          >
+            <RefreshCw className="h-3.5 w-3.5 text-teal-600" />
+            {revalidateMutation.isPending ? 'Purging...' : 'Purge All Cache'}
+          </Button>
+        </div>
       </div>
 
-      <Tabs value={activeTab} onValueChange={(v) => setActiveTab(v as SingletonKey)}>
-        <TabsList>
-          {tabs.map((tab) => (
-            <TabsTrigger key={tab.key} value={tab.key}>
-              {tab.label}
-            </TabsTrigger>
+      {mode === 'pages' && !editingPageItem ? (
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+          {PAGE_TABS.map((item) => (
+            <Card
+              key={item.key}
+              className="flex flex-col justify-between transition-all hover:shadow-md hover:ring-teal-600/30"
+            >
+              <CardHeader className="space-y-2">
+                <div className="flex items-center justify-between gap-2">
+                  <Badge variant="success" className="bg-teal-50 text-teal-700 border-teal-200">
+                    {item.group}
+                  </Badge>
+                  <span className="font-mono text-[11px] text-gray-400">/{item.key}</span>
+                </div>
+                <CardTitle className="text-base">{item.label}</CardTitle>
+                <CardDescription className="text-xs leading-relaxed">
+                  {item.description}
+                </CardDescription>
+              </CardHeader>
+              <CardContent className="pt-0">
+                <Button
+                  type="button"
+                  size="sm"
+                  className="w-full"
+                  onClick={() => {
+                    setActiveTab(item.key);
+                    setEditingPageItem(true);
+                  }}
+                >
+                  <Edit3 className="h-3.5 w-3.5" /> Edit / Manage
+                </Button>
+              </CardContent>
+            </Card>
           ))}
-        </TabsList>
+        </div>
+      ) : (
+        <Tabs value={activeTab} onValueChange={(v) => setActiveTab(v as SingletonKey)}>
+          {mode === 'settings' && (
+            <TabsList>
+              {tabs.map((tab) => (
+                <TabsTrigger key={tab.key} value={tab.key}>
+                  {tab.label}
+                </TabsTrigger>
+              ))}
+            </TabsList>
+          )}
 
         <TabsContent value={activeTab}>
           <Card>
@@ -687,6 +779,7 @@ export default function CmsSettingsPage({ mode = 'settings' }: { mode?: 'pages' 
           </Card>
         </TabsContent>
       </Tabs>
+      )}
     </div>
   );
 }
