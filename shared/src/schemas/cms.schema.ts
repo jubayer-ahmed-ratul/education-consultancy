@@ -103,6 +103,15 @@ export const aboutPageSchema = z.object({
   establishmentStory: z.string().trim().max(10000).default(''),
   milestones: z.array(z.object({ year: z.string(), title: z.string(), description: z.string() })).default([]),
   companyOverview: z.string().trim().max(10000).default(''),
+  overviewImageUrl: z.string().trim().max(2048).optional().nullable(),
+  impactStats: z
+    .array(
+      z.object({
+        value: z.string().trim().max(40),
+        label: z.string().trim().max(80),
+      })
+    )
+    .default([]),
   chairmanName: z.string().trim().max(120).default(''),
   chairmanTitle: z.string().trim().max(120).default('Chairman'),
   chairmanPortraitUrl: z.string().trim().max(2048).optional().nullable(),
@@ -115,6 +124,8 @@ export const aboutPageSchema = z.object({
         designation: z.string().trim().max(120),
         photoUrl: z.string().trim().max(2048).optional().nullable(),
         bio: z.string().trim().max(500).optional().nullable(),
+        linkedinUrl: z.string().trim().max(2048).optional().nullable(),
+        email: z.string().trim().max(200).optional().nullable(),
       })
     )
     .default([]),
@@ -147,6 +158,7 @@ export const contactPageSchema = z.object({
   mapLongitude: z.coerce.number().min(-180).max(180).default(90.4125),
   mapZoom: z.coerce.number().int().min(1).max(20).default(14),
   mapAddress: z.string().trim().max(300).default(''),
+  mapEmbedUrl: z.string().trim().max(2048).optional().nullable(),
   ctaHeading: z.string().trim().max(200).default('Book a Free Consultation'),
   seoTitle: z.string().trim().max(100).optional().nullable(),
   seoDescription: z.string().trim().max(255).optional().nullable(),

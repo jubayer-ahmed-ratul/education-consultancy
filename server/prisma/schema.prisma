@@ -462,6 +462,8 @@ model AboutPage {
   establishmentStory  String   @default("") @db.Text
   milestones          Json     @default("[]")
   companyOverview     String   @default("") @db.Text
+  overviewImageUrl    String?  @db.VarChar(2048)
+  impactStats         Json     @default("[]")
   chairmanName        String   @default("") @db.VarChar(120)
   chairmanTitle       String   @default("Chairman") @db.VarChar(120)
   chairmanPortraitUrl String?  @db.VarChar(2048)
@@ -494,6 +496,7 @@ model ContactPage {
   mapLongitude   Float    @default(90.4125)
   mapZoom        Int      @default(14)
   mapAddress     String   @default("") @db.VarChar(300)
+  mapEmbedUrl    String?  @db.VarChar(2048)
   ctaHeading     String   @default("Book a Free Consultation") @db.VarChar(200)
   seoTitle       String?  @db.VarChar(100)
   seoDescription String?  @db.VarChar(255)

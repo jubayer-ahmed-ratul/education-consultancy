@@ -76,9 +76,9 @@ export default function EventsPage() {
       <div className="mx-auto w-11/12 max-w-[1440px] py-10">
 
       {isLoading ? (
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
-          {[1, 2].map((i) => (
-            <div key={i} className="h-72 animate-pulse rounded-2xl bg-zinc-200/70" />
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {[1, 2, 3].map((i) => (
+            <div key={i} className="h-80 animate-pulse rounded-2xl bg-zinc-200/70" />
           ))}
         </div>
       ) : !data?.data.length ? (
@@ -86,7 +86,7 @@ export default function EventsPage() {
           No events found for this filter.
         </div>
       ) : (
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
           {data.data.map((ev) => {
             const bannerUrl = resolveMediaUrl(ev, DEFAULT_EVENT_IMAGE);
             return (
@@ -96,36 +96,45 @@ export default function EventsPage() {
                 onMouseEnter={() => void prefetchEvent(queryClient, ev.slug)}
                 onTouchStart={() => void prefetchEvent(queryClient, ev.slug)}
                 onFocus={() => void prefetchEvent(queryClient, ev.slug)}
-                className="group overflow-hidden rounded-2xl bg-white ring-1 ring-zinc-950/10 transition-all hover:shadow-md hover:ring-teal-600/40"
+                className="group flex flex-col justify-between overflow-hidden rounded-2xl bg-white ring-1 ring-zinc-950/10 transition-all hover:shadow-md hover:ring-teal-600/40"
               >
-                <div className="aspect-[16/9] w-full overflow-hidden bg-zinc-100">
-                  <img
-                    src={bannerUrl}
-                    alt={ev.title}
-                    loading="lazy"
-                    onError={(e) => {
-                      if (e.currentTarget.src !== DEFAULT_EVENT_IMAGE) {
-                        e.currentTarget.src = DEFAULT_EVENT_IMAGE;
-                      }
-                    }}
-                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
-                </div>
-                <div className="space-y-3 p-6">
-                  <div className="flex items-center justify-between text-xs font-medium text-teal-700">
-                    <span className="inline-flex items-center gap-1.5 font-mono font-semibold">
-                      <Calendar className="h-3.5 w-3.5" /> {new Date(ev.eventDate).toLocaleDateString()}
-                    </span>
-                    <Badge variant="success" className="border-teal-200 bg-teal-50 uppercase text-teal-700">
-                      {ev.locationType.replace('_', '-')}
-                    </Badge>
+                <div>
+                  <div className="aspect-[16/10] w-full overflow-hidden bg-zinc-100">
+                    <img
+                      src={bannerUrl}
+                      alt={ev.title}
+                      loading="lazy"
+                      onError={(e) => {
+                        if (e.currentTarget.src !== DEFAULT_EVENT_IMAGE) {
+                          e.currentTarget.src = DEFAULT_EVENT_IMAGE;
+                        }
+                      }}
+                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
                   </div>
-                  <h2 className="font-display text-lg font-bold text-zinc-950 group-hover:text-teal-700">
-                    {ev.title}
-                  </h2>
-                  <p className="text-sm text-zinc-700">{ev.shortDescription}</p>
+                  <div className="space-y-3 p-5">
+                    <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-medium">
+                      <span className="inline-flex items-center gap-1.5 rounded-full bg-teal-50 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-teal-700">
+                        <Calendar className="h-3 w-3" /> {new Date(ev.eventDate).toLocaleDateString()}
+                        {ev.startTime ? ` • ${ev.startTime}` : ''}
+                      </span>
+                      <Badge variant="success" className="border-teal-200 bg-teal-50 uppercase text-teal-700">
+                        {ev.locationType.replace('_', '-')}
+                      </Badge>
+                    </div>
+                    <h2 className="font-display text-lg font-bold text-zinc-950 group-hover:text-teal-700">
+                      {ev.title}
+                    </h2>
+                    <p className="line-clamp-3 text-sm text-zinc-700">{ev.shortDescription}</p>
+                  </div>
+                </div>
+                <div className="space-y-2 border-t border-zinc-100 px-5 py-3.5">
                   <div className="inline-flex items-center gap-1.5 text-xs font-medium text-zinc-600">
-                    <MapPin className="h-3.5 w-3.5" /> {ev.venue}
+                    <MapPin className="h-3.5 w-3.5 shrink-0 text-teal-600" />
+                    <span className="line-clamp-1">{ev.venue}</span>
+                  </div>
+                  <div className="text-xs font-semibold text-teal-700 group-hover:translate-x-0.5 transition-transform">
+                    View Details &amp; Register →
                   </div>
                 </div>
               </Link>
