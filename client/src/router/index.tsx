@@ -173,10 +173,18 @@ export const router = createBrowserRouter([
         ),
       },
       {
+        path: 'cms/pages',
+        element: (
+          <PermissionGuard permission="content:manage">
+            <CmsSettingsPage mode="pages" />
+          </PermissionGuard>
+        ),
+      },
+      {
         path: 'cms/settings',
         element: (
           <PermissionGuard permission="content:manage">
-            <CmsSettingsPage />
+            <CmsSettingsPage mode="settings" />
           </PermissionGuard>
         ),
       },

@@ -21,19 +21,24 @@ import { useToast } from '../../context/ToastContext';
 import { apiRequest } from '../../lib/api-client';
 import { queryKeys } from '../../lib/query-keys';
 
-const SINGLETON_TABS = [
+const PAGE_TABS = [
   { key: 'hero-content', label: 'Hero Banner' },
   { key: 'hero-stats', label: 'Hero Stats' },
   { key: 'about', label: 'Homepage About' },
   { key: 'about-page', label: 'About Page' },
   { key: 'contact-page', label: 'Contact & Map' },
-  { key: 'footer', label: 'Footer' },
-  { key: 'whatsapp', label: 'WhatsApp' },
   { key: 'success-stories-page', label: 'Stories Page' },
   { key: 'gallery/settings', label: 'Gallery Header' },
 ] as const;
 
-type SingletonKey = (typeof SINGLETON_TABS)[number]['key'];
+const SETTINGS_TABS = [
+  { key: 'footer', label: 'Footer & Destinations' },
+  { key: 'whatsapp', label: 'WhatsApp Advisory' },
+] as const;
+
+type SingletonKey =
+  | (typeof PAGE_TABS)[number]['key']
+  | (typeof SETTINGS_TABS)[number]['key'];
 
 interface ImpactStat {
   value: string;
@@ -54,10 +59,15 @@ interface CoreValue {
   description: string;
 }
 
-export default function CmsSettingsPage() {
+export default function CmsSettingsPage({ mode = 'settings' }: { mode?: 'pages' | 'settings' }) {
+  const tabs = mode === 'pages' ? PAGE_TABS : SETTINGS_TABS;
   const { addToast } = useToast();
   const queryClient = useQueryClient();
-  const [activeTab, setActiveTab] = useState<SingletonKey>('hero-content');
+  const [activeTab, setActiveTab] = useState<SingletonKey>(tabs[0].key);
+
+  useEffect(() => {
+    setActiveTab(mode === 'pages' ? PAGE_TABS[0].key : SETTINGS_TABS[0].key);
+  }, [mode]);
   const [jsonText, setJsonText] = useState('{}');
   const [originalText, setOriginalText] = useState('{}');
   const [formObj, setFormObj] = useState<Record<string, unknown>>({});
@@ -163,17 +173,21 @@ export default function CmsSettingsPage() {
   return (
     <div className="space-y-5">
       <Helmet>
-        <title>Page Content &amp; Settings — StudySphere Admin</title>
+        <title>{mode === 'pages' ? 'Pages CMS' : 'Site Settings'} — StudySphere Admin</title>
       </Helmet>
 
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div className="space-y-1">
           <div className="flex items-center gap-1.5 text-xs font-medium text-gray-500">
-            <span>Settings</span>
+            <span>{mode === 'pages' ? 'Site Page' : 'Site Settings'}</span>
             <ChevronRight className="h-3.5 w-3.5 text-gray-400" />
-            <span className="text-gray-900">CMS Singletons</span>
+            <span className="text-gray-900">
+              {mode === 'pages' ? 'Pages CMS' : 'Global Settings'}
+            </span>
           </div>
-          <h1 className="text-2xl font-bold tracking-tight text-gray-950">Page Content &amp; Settings</h1>
+          <h1 className="text-2xl font-bold tracking-tight text-gray-950">
+            {mode === 'pages' ? 'Site Pages & Sections' : 'Global Site Settings'}
+          </h1>
         </div>
         <Button
           variant="secondary"
@@ -188,7 +202,7 @@ export default function CmsSettingsPage() {
 
       <Tabs value={activeTab} onValueChange={(v) => setActiveTab(v as SingletonKey)}>
         <TabsList>
-          {SINGLETON_TABS.map((tab) => (
+          {tabs.map((tab) => (
             <TabsTrigger key={tab.key} value={tab.key}>
               {tab.label}
             </TabsTrigger>

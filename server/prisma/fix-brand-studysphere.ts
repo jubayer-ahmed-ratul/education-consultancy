@@ -211,6 +211,14 @@ async function main() {
     report,
   );
 
+  await cleanCollection(
+    'User',
+    () => prisma.user.findMany(),
+    (id, data) => prisma.user.update({ where: { id }, data }),
+    ['name', 'email'],
+    report,
+  );
+
   console.log(JSON.stringify({ updatedRecords: report.length, details: report }, null, 2));
 }
 

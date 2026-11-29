@@ -86,14 +86,20 @@ const NAV_GROUPS: NavGroup[] = [
     ],
   },
   {
-    title: 'Site & System',
+    title: 'Site Page',
     items: [
+      { to: '/admin/cms/pages', label: 'Pages CMS', icon: FileText, permission: 'content:manage' },
       { to: '/admin/cms/blogs', label: 'Blogs', icon: BookOpen, permission: 'content:manage' },
       { to: '/admin/cms/events', label: 'Events', icon: Calendar, permission: 'content:manage' },
       { to: '/admin/cms/success-stories', label: 'Success Stories', icon: Award, permission: 'content:manage' },
       { to: '/admin/cms/gallery', label: 'Gallery', icon: Image, permission: 'content:manage' },
-      { to: '/admin/cms/sister-concerns', label: 'Sister Concerns', icon: FileText, permission: 'content:manage' },
-      { to: '/admin/cms/settings', label: 'Page Content & Settings', icon: Settings, permission: 'content:manage' },
+      { to: '/admin/cms/sister-concerns', label: 'Sister Concerns', icon: Building2, permission: 'content:manage' },
+    ],
+  },
+  {
+    title: 'Site Settings',
+    items: [
+      { to: '/admin/cms/settings', label: 'Site Settings', icon: Settings, permission: 'content:manage' },
       { to: '/admin/users', label: 'Team & Roles', icon: Users, permission: 'users:manage' },
       { to: '/admin/activity-logs', label: 'Activity Logs', icon: Activity, permission: 'activity-log:view' },
     ],
@@ -221,7 +227,7 @@ export default function AdminLayout() {
         </Link>
       </div>
 
-      <nav className="flex-1 space-y-5 overflow-y-auto px-3 py-4">
+      <nav className="flex-1 min-h-0 space-y-4 overflow-y-auto px-3 py-3">
         {visibleGroups.map((group) => {
           const isGroupCollapsed = Boolean(collapsedGroups[group.title]);
           return (
@@ -299,12 +305,14 @@ export default function AdminLayout() {
       </nav>
 
       {/* Bottom User Profile Card */}
-      <div className="border-t border-white/15 p-3 space-y-2">
+      <div className="shrink-0 border-t border-white/15 p-3 space-y-2">
         <div className="flex items-center gap-2.5 rounded-xl border border-white/15 bg-white/10 p-2.5 backdrop-blur-xs">
-          <Avatar name={user?.name || 'Admin'} className="bg-white text-zinc-950 font-bold" />
+          <Avatar name={user?.name || 'StudySphere Super Admin'} className="bg-white text-zinc-950 font-bold" />
           {!isCollapsed && (
             <div className="min-w-0 flex-1">
-              <div className="truncate text-xs font-bold text-white">{user?.name}</div>
+              <div className="truncate text-xs font-bold text-white">
+                {user?.name || 'StudySphere Super Admin'}
+              </div>
               <span className="mt-0.5 inline-block rounded-md bg-white/15 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-white/90">
                 {user?.role}
               </span>
@@ -326,10 +334,10 @@ export default function AdminLayout() {
   return (
     <TooltipProvider>
       <ScrollToTop />
-      <div className="flex min-h-screen bg-[#F4F6FA] text-zinc-950">
+      <div className="flex h-screen overflow-hidden bg-[#F4F6FA] text-zinc-950">
         {/* Desktop Floating Gradient Sidebar */}
         <aside
-          className={`hidden md:block shrink-0 my-3 ml-3 overflow-hidden rounded-2xl shadow-sm transition-all duration-200 ${
+          className={`hidden md:flex md:flex-col shrink-0 my-3 ml-3 h-[calc(100vh-1.5rem)] overflow-hidden rounded-2xl shadow-sm transition-all duration-200 ${
             collapsed ? 'w-[72px]' : 'w-64'
           }`}
         >
@@ -347,7 +355,7 @@ export default function AdminLayout() {
         </Sheet>
 
         {/* Main Workspace */}
-        <div className="flex min-w-0 flex-1 flex-col">
+        <div className="flex min-w-0 flex-1 flex-col overflow-y-auto">
           <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-4 border-b border-zinc-200/80 bg-[#F4F6FA]/90 px-4 backdrop-blur-md sm:px-6 lg:px-8">
             <div className="flex items-center gap-2">
               <button
