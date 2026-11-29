@@ -1,6 +1,6 @@
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
-import type { UserRoleType } from '@zero-compile/shared';
+import type { UserRoleType } from '@studysphere/shared';
 import { env } from '../config/env';
 import { prisma } from '../config/prisma';
 import { AppError } from '../utils/AppError';

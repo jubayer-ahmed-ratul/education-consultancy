@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import { loginSchema } from '@zero-compile/shared';
+import { loginSchema } from '@studysphere/shared';
 import { authController } from '../controllers/auth.controller';
 import { optionalAuth, requireAuth } from '../middlewares/auth.middleware';
 import { rateLimit } from '../middlewares/rate-limit.middleware';

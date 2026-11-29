@@ -8,7 +8,7 @@ import {
   type PaginationMeta,
   type PublicSubmitInquiryInput,
   type UserRoleType,
-} from '@zero-compile/shared';
+} from '@studysphere/shared';
 import { prisma } from '../config/prisma';
 import { AppError } from '../utils/AppError';
 import { responseCache } from '../utils/cache';

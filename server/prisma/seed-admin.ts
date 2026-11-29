@@ -51,7 +51,7 @@ export async function seedAdmin(prisma: PrismaClient): Promise<void> {
     }
 
     const name = process.env.SUPER_ADMIN_NAME?.trim() || 'StudySphere Super Admin';
-    const email = (process.env.SUPER_ADMIN_EMAIL?.trim() || 'admin@zerocompile.example').toLowerCase();
+    const email = (process.env.SUPER_ADMIN_EMAIL?.trim() || 'admin@studysphere.example').toLowerCase();
     const plainPassword = process.env.SUPER_ADMIN_PASSWORD || 'ChangeMe123!';
 
     if (plainPassword.length < 8) {

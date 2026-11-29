@@ -1,5 +1,5 @@
 import type { NextFunction, Request, Response } from 'express';
-import type { LoginInput } from '@zero-compile/shared';
+import type { LoginInput } from '@studysphere/shared';
 import { env } from '../config/env';
 import { authService } from '../services/auth.service';
 import { extractClientIp } from '../utils/ip';

@@ -1,6 +1,6 @@
 import { Prisma, UserRole } from '@prisma/client';
 import bcrypt from 'bcryptjs';
-import type { CreateUserInput, PaginationMeta, UpdateUserInput, UserRoleType } from '@zero-compile/shared';
+import type { CreateUserInput, PaginationMeta, UpdateUserInput, UserRoleType } from '@studysphere/shared';
 import { prisma } from '../config/prisma';
 import { AppError } from '../utils/AppError';
 import { toDtoUserRole, toPrismaUserRole } from '../utils/mappers';

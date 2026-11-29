@@ -5,7 +5,7 @@ import {
   UPLOAD_PURPOSE_MAP,
   type AllowedUploadMimeType,
   type UploadPurpose,
-} from '@zero-compile/shared';
+} from '@studysphere/shared';
 import { env } from '../config/env';
 import { AppError } from '../utils/AppError';
 

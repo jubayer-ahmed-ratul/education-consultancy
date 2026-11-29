@@ -1,6 +1,6 @@
 import type { NextFunction, Request, Response } from 'express';
 import type { z } from 'zod';
-import type { ApiErrorDetail } from '@zero-compile/shared';
+import type { ApiErrorDetail } from '@studysphere/shared';
 import { AppError } from '../utils/AppError';
 
 declare global {

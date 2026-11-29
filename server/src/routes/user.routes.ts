@@ -1,6 +1,6 @@
 import { Router } from 'express';
 import { z } from 'zod';
-import { createUserSchema, updateUserSchema, userListQuerySchema, uuidSchema } from '@zero-compile/shared';
+import { createUserSchema, updateUserSchema, userListQuerySchema, uuidSchema } from '@studysphere/shared';
 import { userController } from '../controllers/user.controller';
 import { requireAuth } from '../middlewares/auth.middleware';
 import { requirePermission } from '../middlewares/rbac.middleware';

@@ -7,7 +7,7 @@ export default defineConfig({
   plugins: [react(), tailwindcss()],
   resolve: {
     alias: {
-      '@zero-compile/shared': path.resolve(__dirname, '../shared/src/index.ts'),
+      '@studysphere/shared': path.resolve(__dirname, '../shared/src/index.ts'),
     },
   },
   server: {

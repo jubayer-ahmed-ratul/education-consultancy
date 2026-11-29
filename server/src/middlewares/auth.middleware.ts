@@ -1,5 +1,5 @@
 import type { NextFunction, Request, Response } from 'express';
-import type { UserRoleType } from '@zero-compile/shared';
+import type { UserRoleType } from '@studysphere/shared';
 import { env } from '../config/env';
 import { prisma } from '../config/prisma';
 import { authService } from '../services/auth.service';

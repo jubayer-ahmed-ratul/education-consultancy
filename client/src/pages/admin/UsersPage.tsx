@@ -3,7 +3,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { type ColumnDef } from '@tanstack/react-table';
 import { ChevronRight, Plus } from 'lucide-react';
 import { Helmet } from 'react-helmet-async';
-import type { UserRoleType } from '@zero-compile/shared';
+import type { UserRoleType } from '@studysphere/shared';
 import { DataTable } from '../../components/admin/DataTable';
 import { Badge } from '../../components/ui/badge';
 import { Button } from '../../components/ui/button';

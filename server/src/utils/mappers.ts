@@ -1,5 +1,5 @@
 import { UserRole } from '@prisma/client';
-import type { UserRoleType } from '@zero-compile/shared';
+import type { UserRoleType } from '@studysphere/shared';
 
 export function toDtoUserRole(role: UserRole): UserRoleType {
   return role === UserRole.super_admin ? 'super-admin' : 'admin';

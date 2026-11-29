@@ -179,7 +179,7 @@ export async function seedData(prisma: PrismaClient): Promise<void> {
       address: 'Level 8, Academic Plaza, Dhaka 1212',
       phones: ['+880 1700-000000'],
       whatsappNumber: '+8801700000000',
-      emails: ['admissions@zerocompile.example'],
+      emails: ['admissions@studysphere.example'],
       officeHours: 'Sunâ€“Thu: 10:00 AM â€“ 6:00 PM',
       mapLatitude: 23.8103,
       mapLongitude: 90.4125,

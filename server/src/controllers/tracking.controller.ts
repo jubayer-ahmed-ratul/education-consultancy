@@ -1,5 +1,5 @@
 import type { NextFunction, Request, Response } from 'express';
-import type { RequestRecoveryInput, TrackInquiryInput, VerifyRecoveryInput } from '@zero-compile/shared';
+import type { RequestRecoveryInput, TrackInquiryInput, VerifyRecoveryInput } from '@studysphere/shared';
 import { trackingService } from '../services/tracking.service';
 import { sendSuccess } from '../utils/response';
 

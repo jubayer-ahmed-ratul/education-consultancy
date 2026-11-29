@@ -7,7 +7,7 @@ import {
   publicSubmitInquirySchema,
   updateInquiryStatusSchema,
   uuidSchema,
-} from '@zero-compile/shared';
+} from '@studysphere/shared';
 import { inquiryController } from '../controllers/inquiry.controller';
 import { requireAuth } from '../middlewares/auth.middleware';
 import { rateLimit } from '../middlewares/rate-limit.middleware';

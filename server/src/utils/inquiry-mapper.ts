@@ -1,5 +1,5 @@
 import { InquiryStatus } from '@prisma/client';
-import type { InquiryStatusType } from '@zero-compile/shared';
+import type { InquiryStatusType } from '@studysphere/shared';
 
 const PRISMA_TO_DTO_STATUS: Record<InquiryStatus, InquiryStatusType> = {
   [InquiryStatus.new]: 'new',

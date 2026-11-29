@@ -1,4 +1,4 @@
-import type { ApiErrorDetail } from '@zero-compile/shared';
+import type { ApiErrorDetail } from '@studysphere/shared';
 
 export class AppError extends Error {
   public readonly statusCode: number;

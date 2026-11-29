@@ -1,11 +1,11 @@
 services:
   - type: web
-    name: zero-compile-api
+    name: studysphere-api
     runtime: node
     region: ohio
     plan: free
     buildCommand: npm install && npm run build:shared && npm run db:generate && npm run build:server
-    startCommand: npm run start --workspace=@zero-compile/server
+    startCommand: npm run start --workspace=@studysphere/server
     healthCheckPath: /api/health
     envVars:
       - key: NODE_ENV
@@ -13,7 +13,7 @@ services:
       - key: PORT
         value: 10000
       - key: APP_NAME
-        value: Zero Compile
+        value: StudySphere
       - key: REF_CODE_PREFIX
         value: ZRC
       - key: TRUST_PROXY

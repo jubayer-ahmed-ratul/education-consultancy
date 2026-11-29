@@ -3,7 +3,7 @@ import {
   buildTrackingTimeline,
   INQUIRY_STATUS_META,
   type TrackInquiryInput,
-} from '@zero-compile/shared';
+} from '@studysphere/shared';
 import { prisma } from '../config/prisma';
 import { AppError } from '../utils/AppError';
 import { toDtoInquiryStatus } from '../utils/inquiry-mapper';

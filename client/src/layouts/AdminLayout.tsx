@@ -25,7 +25,7 @@ import {
   Settings,
   Users,
 } from 'lucide-react';
-import type { PermissionKey } from '@zero-compile/shared';
+import type { PermissionKey } from '@studysphere/shared';
 import { ScrollToTop } from '../components/ScrollToTop';
 import { Avatar } from '../components/ui/avatar';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '../components/ui/dialog';

@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { Navigate, useLocation } from 'react-router-dom';
-import type { PermissionKey } from '@zero-compile/shared';
+import type { PermissionKey } from '@studysphere/shared';
 import { useAuth } from '../context/AuthContext';
 
 export function ProtectedRoute({ children }: { children: ReactNode }) {

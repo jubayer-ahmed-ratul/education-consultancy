@@ -1,4 +1,4 @@
-import type { ApiErrorDetail, ApiResponse, PaginationMeta } from '@zero-compile/shared';
+import type { ApiErrorDetail, ApiResponse, PaginationMeta } from '@studysphere/shared';
 
 const rawBaseUrl = import.meta.env.PROD
   ? ''

@@ -1,5 +1,5 @@
 import type { NextFunction, Request, Response } from 'express';
-import { hasPermission, type PermissionKey, type UserRoleType } from '@zero-compile/shared';
+import { hasPermission, type PermissionKey, type UserRoleType } from '@studysphere/shared';
 import { AppError } from '../utils/AppError';
 
 export function requireRole(...allowedRoles: UserRoleType[]) {

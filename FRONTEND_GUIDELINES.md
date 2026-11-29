@@ -1,5 +1,5 @@
 # Frontend Design System & Engineering Guidelines
-**Brand Identity:** Zero Compile  
+**Brand Identity:** StudySphere  
 **Design Paradigm:** Clean Editorial Light Mode — Structured, high-trust academic consultancy aesthetic with crisp surfaces, deep emerald-navy authority, warm amber highlights, and disciplined whitespace.
 
 ---

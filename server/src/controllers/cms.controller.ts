@@ -6,7 +6,7 @@ import type {
   ReorderCountriesInput,
   UpdateCountryInput,
   UpdateUniversityInput,
-} from '@zero-compile/shared';
+} from '@studysphere/shared';
 import { cmsService } from '../services/cms.service';
 import { responseCache } from '../utils/cache';
 import { extractClientIp } from '../utils/ip';

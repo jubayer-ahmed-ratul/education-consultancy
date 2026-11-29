@@ -3,7 +3,7 @@ import {
   requestRecoverySchema,
   trackInquirySchema,
   verifyRecoverySchema,
-} from '@zero-compile/shared';
+} from '@studysphere/shared';
 import { trackingController } from '../controllers/tracking.controller';
 import { rateLimit } from '../middlewares/rate-limit.middleware';
 import { validateBody } from '../middlewares/validate.middleware';

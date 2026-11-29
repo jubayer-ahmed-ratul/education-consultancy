@@ -7,7 +7,7 @@ import {
   ALLOWED_STATUS_TRANSITIONS,
   canTransitionStatus,
   type InquiryStatusType,
-} from '@zero-compile/shared';
+} from '@studysphere/shared';
 import { StatusBadge } from '../../components/admin/StatusBadge';
 import { Badge } from '../../components/ui/badge';
 import { Button } from '../../components/ui/button';

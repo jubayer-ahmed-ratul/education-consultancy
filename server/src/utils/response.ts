@@ -1,5 +1,5 @@
 import type { Response } from 'express';
-import type { ApiErrorDetail, ApiErrorResponse, ApiSuccessResponse, PaginationMeta } from '@zero-compile/shared';
+import type { ApiErrorDetail, ApiErrorResponse, ApiSuccessResponse, PaginationMeta } from '@studysphere/shared';
 
 export function sendSuccess<T>(
   res: Response,

@@ -1,6 +1,6 @@
 import { Router } from 'express';
 import { z } from 'zod';
-import { paginationQuerySchema, universityListQuerySchema, uuidOrSlugSchema } from '@zero-compile/shared';
+import { paginationQuerySchema, universityListQuerySchema, uuidOrSlugSchema } from '@studysphere/shared';
 import { publicController } from '../controllers/public.controller';
 import { validateParams, validateQuery } from '../middlewares/validate.middleware';
 

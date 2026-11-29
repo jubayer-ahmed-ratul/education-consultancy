@@ -1,5 +1,5 @@
 import type { NextFunction, Request, Response } from 'express';
-import type { CreateUserInput, UpdateUserInput, UserRoleType } from '@zero-compile/shared';
+import type { CreateUserInput, UpdateUserInput, UserRoleType } from '@studysphere/shared';
 import { userService } from '../services/user.service';
 import { extractClientIp } from '../utils/ip';
 import { sendSuccess } from '../utils/response';

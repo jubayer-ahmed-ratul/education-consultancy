@@ -1,5 +1,5 @@
 import { Prisma } from '@prisma/client';
-import type { PaginationMeta } from '@zero-compile/shared';
+import type { PaginationMeta } from '@studysphere/shared';
 import { prisma } from '../config/prisma';
 import { AppError } from '../utils/AppError';
 import { responseCache } from '../utils/cache';

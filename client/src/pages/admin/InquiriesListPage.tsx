@@ -4,7 +4,7 @@ import { type ColumnDef } from '@tanstack/react-table';
 import { ChevronRight, Search } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
-import { INQUIRY_STATUSES, type InquiryStatusType } from '@zero-compile/shared';
+import { INQUIRY_STATUSES, type InquiryStatusType } from '@studysphere/shared';
 import { DataTable } from '../../components/admin/DataTable';
 import { StatusBadge } from '../../components/admin/StatusBadge';
 import { Badge } from '../../components/ui/badge';

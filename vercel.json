@@ -1,5 +1,5 @@
 {
-  "buildCommand": "npm run build:shared && npm run build --workspace=@zero-compile/client",
+  "buildCommand": "npm run build:shared && npm run build --workspace=@studysphere/client",
   "outputDirectory": "client/dist",
   "headers": [
     {

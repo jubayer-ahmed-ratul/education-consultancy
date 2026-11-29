@@ -5,7 +5,7 @@ import {
   type LoginInput,
   type PermissionKey,
   type UserRoleType,
-} from '@zero-compile/shared';
+} from '@studysphere/shared';
 import { apiRequest } from '../lib/api-client';
 import { queryKeys } from '../lib/query-keys';
 

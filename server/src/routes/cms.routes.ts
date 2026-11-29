@@ -29,7 +29,7 @@ import {
   updateUniversitySchema,
   uuidSchema,
   whatsappSettingSchema,
-} from '@zero-compile/shared';
+} from '@studysphere/shared';
 import { cmsController } from '../controllers/cms.controller';
 import { requireAuth } from '../middlewares/auth.middleware';
 import { requirePermission } from '../middlewares/rbac.middleware';

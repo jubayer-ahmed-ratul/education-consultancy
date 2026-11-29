@@ -1,5 +1,5 @@
 import type { NextFunction, Request, Response } from 'express';
-import type { UploadSignatureInput } from '@zero-compile/shared';
+import type { UploadSignatureInput } from '@studysphere/shared';
 import { cloudinaryService } from '../services/cloudinary.service';
 import { sendSuccess } from '../utils/response';
 

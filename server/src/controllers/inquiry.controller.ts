@@ -5,7 +5,7 @@ import type {
   InquiryListQuery,
   PublicSubmitInquiryInput,
   UpdateInquiryStatusInput,
-} from '@zero-compile/shared';
+} from '@studysphere/shared';
 import { inquiryService } from '../services/inquiry.service';
 import { extractClientIp } from '../utils/ip';
 import { sendSuccess } from '../utils/response';

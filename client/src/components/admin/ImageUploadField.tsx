@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import type { UploadPurpose } from '@zero-compile/shared';
+import type { UploadPurpose } from '@studysphere/shared';
 import { uploadImageToCloudinary } from '../../lib/cloudinary';
 import { useToast } from '../../context/ToastContext';
 

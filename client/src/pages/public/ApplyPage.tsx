@@ -9,7 +9,7 @@ import {
   INTAKE_SEMESTERS,
   type InquiryCategoryType,
   type IntakeSemesterType,
-} from '@zero-compile/shared';
+} from '@studysphere/shared';
 import { Button } from '../../components/ui/button';
 import { Input } from '../../components/ui/input';
 import { Select } from '../../components/ui/select';

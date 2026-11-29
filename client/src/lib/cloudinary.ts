@@ -1,4 +1,4 @@
-import type { AllowedUploadMimeType, UploadPurpose } from '@zero-compile/shared';
+import type { AllowedUploadMimeType, UploadPurpose } from '@studysphere/shared';
 import { apiRequest } from './api-client';
 
 interface UploadSignatureResponse {

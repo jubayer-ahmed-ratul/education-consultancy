@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import { uploadSignatureSchema } from '@zero-compile/shared';
+import { uploadSignatureSchema } from '@studysphere/shared';
 import { uploadController } from '../controllers/upload.controller';
 import { requireAuth } from '../middlewares/auth.middleware';
 import { requireRole } from '../middlewares/rbac.middleware';

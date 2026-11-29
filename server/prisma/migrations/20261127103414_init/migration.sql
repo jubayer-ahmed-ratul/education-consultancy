@@ -201,7 +201,7 @@ CREATE TABLE "blogs" (
     "content" TEXT NOT NULL,
     "featuredImage" JSONB,
     "category" VARCHAR(100) NOT NULL DEFAULT 'Study Abroad Guide',
-    "author" VARCHAR(100) NOT NULL DEFAULT 'Zero Compile Editorial Desk',
+    "author" VARCHAR(100) NOT NULL DEFAULT 'StudySphere Editorial Desk',
     "isPublished" BOOLEAN NOT NULL DEFAULT false,
     "publishedAt" TIMESTAMP(3),
     "seoTitle" VARCHAR(100),
@@ -348,7 +348,7 @@ CREATE TABLE "about_pages" (
 CREATE TABLE "contact_pages" (
     "id" TEXT NOT NULL,
     "key" VARCHAR(100) NOT NULL DEFAULT 'contact-page',
-    "headerTitle" VARCHAR(200) NOT NULL DEFAULT 'Contact Zero Compile',
+    "headerTitle" VARCHAR(200) NOT NULL DEFAULT 'Contact StudySphere',
     "headerSubtitle" VARCHAR(500) NOT NULL DEFAULT 'Speak with our admissions counselors.',
     "address" VARCHAR(500) NOT NULL DEFAULT '',
     "phones" TEXT[] DEFAULT ARRAY[]::TEXT[],

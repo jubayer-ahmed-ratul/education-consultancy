@@ -1,5 +1,5 @@
 {
-  "name": "@zero-compile/server",
+  "name": "@studysphere/server",
   "version": "1.0.0",
   "private": true,
   "scripts": {
@@ -16,7 +16,7 @@
   },
   "dependencies": {
     "@prisma/client": "^6.6.0",
-    "@zero-compile/shared": "*",
+    "@studysphere/shared": "*",
     "bcryptjs": "^3.0.2",
     "cloudinary": "^2.6.0",
     "compression": "^1.8.2",

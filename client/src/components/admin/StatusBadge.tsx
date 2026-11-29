@@ -1,4 +1,4 @@
-import type { InquiryStatusType } from '@zero-compile/shared';
+import type { InquiryStatusType } from '@studysphere/shared';
 
 const STATUS_STYLES: Record<InquiryStatusType, string> = {
   new: 'bg-sky-50 text-sky-700 ring-sky-600/20',

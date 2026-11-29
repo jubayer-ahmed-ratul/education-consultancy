@@ -13,7 +13,7 @@ import {
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
-import type { InquiryStatusType } from '@zero-compile/shared';
+import type { InquiryStatusType } from '@studysphere/shared';
 import { Avatar } from '../../components/ui/avatar';
 import { Select } from '../../components/ui/select';
 import { useAuth } from '../../context/AuthContext';

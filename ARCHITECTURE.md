@@ -1,5 +1,5 @@
 # System Architecture & Technical Blueprint
-**Project:** Zero Compile (Global Higher Education Consultancy & CMS Platform)  
+**Project:** StudySphere (Global Higher Education Consultancy & CMS Platform)  
 **Reference Code Prefix:** `ZRC-YYYY-XXX` (configurable via `REF_CODE_PREFIX`)  
 **Stack:** React 19 (Vite) + Express + TypeScript + PostgreSQL + Prisma ORM  
 **Parity Target:** 100% feature, workflow, validation, RBAC, and business-rule parity with `CLONE_SPEC.md`.
