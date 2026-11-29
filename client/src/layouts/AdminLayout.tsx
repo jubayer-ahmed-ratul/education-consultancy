@@ -227,7 +227,7 @@ export default function AdminLayout() {
         </Link>
       </div>
 
-      <nav className="flex-1 min-h-0 space-y-4 overflow-y-auto px-3 py-3">
+      <nav className="no-scrollbar flex-1 min-h-0 space-y-4 overflow-y-auto px-3 py-3">
         {visibleGroups.map((group) => {
           const isGroupCollapsed = Boolean(collapsedGroups[group.title]);
           return (
@@ -334,7 +334,7 @@ export default function AdminLayout() {
   return (
     <TooltipProvider>
       <ScrollToTop />
-      <div className="flex h-screen overflow-hidden bg-[#F4F6FA] text-zinc-950">
+      <div className="no-scrollbar flex h-screen overflow-hidden bg-[#F4F6FA] text-zinc-950">
         {/* Desktop Floating Gradient Sidebar */}
         <aside
           className={`hidden md:flex md:flex-col shrink-0 my-3 ml-3 h-[calc(100vh-1.5rem)] overflow-hidden rounded-2xl shadow-sm transition-all duration-200 ${
@@ -355,7 +355,7 @@ export default function AdminLayout() {
         </Sheet>
 
         {/* Main Workspace */}
-        <div className="flex min-w-0 flex-1 flex-col overflow-y-auto">
+        <div className="no-scrollbar flex min-w-0 flex-1 flex-col overflow-y-auto">
           <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-4 border-b border-zinc-200/80 bg-[#F4F6FA]/90 px-4 backdrop-blur-md sm:px-6 lg:px-8">
             <div className="flex items-center gap-2">
               <button
