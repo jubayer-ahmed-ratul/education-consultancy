@@ -176,19 +176,19 @@ export default function DestinationDetailPage() {
       </Helmet>
 
       {/* Full-Bleed Country Cover Hero */}
-      <section className="relative flex min-h-[380px] w-full items-end overflow-hidden bg-zinc-950 sm:min-h-[440px]">
+      <section className="relative flex min-h-[340px] w-full items-end overflow-hidden rounded-b-3xl bg-gradient-to-br from-[#09090B] via-[#0B1F3A] to-[#0D9488] shadow-sm sm:min-h-[380px] sm:rounded-b-[2rem]">
         <img
           src={coverImage}
           alt={`Study in ${c.name}`}
           className="absolute inset-0 h-full w-full object-cover object-center"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/50 to-black/20" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#09090B]/95 via-[#0B1F3A]/65 to-[#0D9488]/30" />
 
         <motion.div
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.35, ease: 'easeOut' }}
-          className="relative z-10 mx-auto w-11/12 max-w-[1440px] pb-10 pt-28"
+          className="relative z-10 mx-auto w-11/12 max-w-[1440px] pb-8 pt-20 sm:pb-10 sm:pt-24"
         >
           <div className="mb-3 flex items-center gap-1.5 text-sm text-white/80">
             <Link

@@ -3,7 +3,7 @@ import { keepPreviousData, useQuery, useQueryClient } from '@tanstack/react-quer
 import { BookOpen, Search } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
-import { Input } from '../../components/ui/input';
+import { PageHero } from '../../components/PageHero';
 import { apiRequest } from '../../lib/api-client';
 import {
   DEFAULT_BLOG_IMAGE,
@@ -39,31 +39,33 @@ export default function BlogsPage() {
   });
 
   return (
-    <div className="mx-auto w-11/12 max-w-[1440px] space-y-8 pt-28 pb-16">
+    <div className="bg-[#F8FAFC] pb-16">
       <Helmet>
         <title>Blogs &amp; Study Guides — StudySphere</title>
       </Helmet>
 
-      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-zinc-200 pb-6">
-        <div>
-          <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-teal-700">
+      <PageHero
+        eyebrow={
+          <>
             <BookOpen className="h-3.5 w-3.5" /> Editorial Desk
-          </span>
-          <h1 className="mt-1 font-display text-3xl font-bold tracking-tight text-zinc-950">
-            Blogs &amp; Study Guides
-          </h1>
-        </div>
-        <div className="relative w-full sm:w-72">
-          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-500" />
-          <Input
+          </>
+        }
+        title="Blogs & Study Guides"
+        subtitle="Practical visa checklists, SOP writing frameworks, scholarship deadlines, and country comparisons."
+      >
+        <div className="relative w-full sm:w-80">
+          <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-500" />
+          <input
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search articles..."
-            className="pl-9 text-zinc-950"
+            className="h-10 w-full rounded-xl bg-white pl-10 pr-4 text-sm text-zinc-950 placeholder:text-zinc-500 shadow-sm focus:outline-none focus:ring-2 focus:ring-teal-500"
           />
         </div>
-      </div>
+      </PageHero>
+
+      <div className="mx-auto w-11/12 max-w-[1440px] py-10">
 
       {isLoading ? (
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -120,6 +122,7 @@ export default function BlogsPage() {
           })}
         </div>
       )}
+    </div>
     </div>
   );
 }

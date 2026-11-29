@@ -2,6 +2,7 @@ import { useQuery } from '@tanstack/react-query';
 import { ArrowRight, Clock, Mail, MapPin, Phone } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
+import { PageHero } from '../../components/PageHero';
 import { Button } from '../../components/ui/button';
 import { apiRequest } from '../../lib/api-client';
 
@@ -38,21 +39,23 @@ export default function ContactPage() {
   const contact = data?.data;
 
   return (
-    <div className="mx-auto w-11/12 max-w-[1440px] space-y-8 px-4 py-10 sm:px-6">
+    <div className="bg-[#F8FAFC] pb-16">
       <Helmet>
-        <title>{contact?.seoTitle || 'Contact Us'} â€” StudySphere</title>
+        <title>{contact?.seoTitle || 'Contact Us'} — StudySphere</title>
         {contact?.seoDescription && <meta name="description" content={contact.seoDescription} />}
       </Helmet>
 
-      <div className="space-y-1 border-b border-zinc-200 pb-6">
-        <span className="text-xs font-semibold uppercase tracking-wider text-teal-700">
-          Admissions Desk
-        </span>
-        <h1 className="font-display text-3xl font-bold tracking-tight text-zinc-950">
-          {contact?.headerTitle || 'Contact StudySphere'}
-        </h1>
-        <p className="text-sm text-zinc-700">{contact?.headerSubtitle}</p>
-      </div>
+      <PageHero
+        eyebrow={
+          <>
+            <MapPin className="h-3.5 w-3.5" /> Admissions Desk
+          </>
+        }
+        title={contact?.headerTitle || 'Contact StudySphere'}
+        subtitle={contact?.headerSubtitle}
+      />
+
+      <div className="mx-auto w-11/12 max-w-[1440px] space-y-8 pt-10">
 
       <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
         <div className="space-y-4 rounded-xl bg-white p-6 text-sm ring-1 ring-zinc-950/10">
@@ -106,6 +109,7 @@ export default function ContactPage() {
           </Link>
         </div>
       </div>
+    </div>
     </div>
   );
 }

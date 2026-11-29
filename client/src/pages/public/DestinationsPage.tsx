@@ -3,6 +3,7 @@ import { keepPreviousData, useQuery, useQueryClient } from '@tanstack/react-quer
 import { ArrowRight, Globe2, Search } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
+import { PageHero } from '../../components/PageHero';
 import { apiRequest } from '../../lib/api-client';
 import { prefetchDestination } from '../../lib/prefetch';
 import { queryKeys } from '../../lib/query-keys';
@@ -74,64 +75,48 @@ export default function DestinationsPage() {
       </Helmet>
 
       {/* Navy-to-Teal Gradient Hero */}
-      <section className="relative flex min-h-[300px] w-full items-end overflow-hidden bg-gradient-to-br from-[#09090B] via-[#0B1F3A] to-[#0D9488] sm:min-h-[340px]">
-        <div
-          className="pointer-events-none absolute inset-0 opacity-20"
-          style={{
-            backgroundImage:
-              'radial-gradient(circle at 80% 20%, rgba(255,255,255,0.28) 0%, transparent 45%), linear-gradient(to right, rgba(255,255,255,0.08) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.08) 1px, transparent 1px)',
-            backgroundSize: '100% 100%, 40px 40px, 40px 40px',
-          }}
-        />
-
-        <div className="relative z-10 mx-auto w-11/12 max-w-[1440px] space-y-6 pb-10 pt-28">
-          <div>
-            <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-teal-300">
-              <Globe2 className="h-3.5 w-3.5" /> Global Study Destinations
-            </span>
-            <h1 className="mt-1.5 font-display text-3xl font-extrabold tracking-tight text-white sm:text-5xl">
-              Explore Study Destinations
-            </h1>
-            <p className="mt-2.5 max-w-2xl text-sm leading-relaxed text-white/85 sm:text-base">
-              Compare tuition, living budgets, intake timelines, and post-study work visa pathways
-              across leading higher-education hubs.
-            </p>
+      <PageHero
+        eyebrow={
+          <>
+            <Globe2 className="h-3.5 w-3.5" /> Global Study Destinations
+          </>
+        }
+        title="Explore Study Destinations"
+        subtitle="Compare tuition, living budgets, intake timelines, and post-study work visa pathways across leading higher-education hubs."
+      >
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <div className="flex flex-wrap gap-2">
+            {REGION_FILTERS.map((r) => (
+              <button
+                key={r}
+                type="button"
+                onClick={() => setRegion(r)}
+                className={`rounded-full px-4 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
+                  region === r
+                    ? 'bg-teal-600 text-white shadow-xs'
+                    : 'bg-white/10 text-white/85 ring-1 ring-white/20 hover:bg-white/20 hover:text-white'
+                }`}
+              >
+                {r}
+              </button>
+            ))}
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-4">
-            <div className="flex flex-wrap gap-2">
-              {REGION_FILTERS.map((r) => (
-                <button
-                  key={r}
-                  type="button"
-                  onClick={() => setRegion(r)}
-                  className={`rounded-full px-4 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
-                    region === r
-                      ? 'bg-teal-600 text-white shadow-xs'
-                      : 'bg-white/10 text-white/85 ring-1 ring-white/20 hover:bg-white/20 hover:text-white'
-                  }`}
-                >
-                  {r}
-                </button>
-              ))}
-            </div>
-
-            <div className="relative w-full sm:w-80">
-              <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-500" />
-              <input
-                type="text"
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-                placeholder="Search countries..."
-                className="h-10 w-full rounded-xl bg-white pl-10 pr-4 text-sm text-zinc-950 placeholder:text-zinc-500 shadow-sm focus:outline-none focus:ring-2 focus:ring-teal-500"
-              />
-            </div>
+          <div className="relative w-full sm:w-80">
+            <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-500" />
+            <input
+              type="text"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              placeholder="Search countries..."
+              className="h-10 w-full rounded-xl bg-white pl-10 pr-4 text-sm text-zinc-950 placeholder:text-zinc-500 shadow-sm focus:outline-none focus:ring-2 focus:ring-teal-500"
+            />
           </div>
         </div>
-      </section>
+      </PageHero>
 
       {/* Full-Bleed Country Cards Grid */}
-      <div className="mx-auto w-11/12 max-w-[1440px] px-4 py-12 sm:px-6 lg:px-8">
+      <div className="mx-auto w-11/12 max-w-[1440px] py-12">
         {isLoading ? (
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {[1, 2, 3, 4].map((i) => (

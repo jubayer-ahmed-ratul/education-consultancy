@@ -1,7 +1,8 @@
 import { useQuery } from '@tanstack/react-query';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Compass } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
+import { PageHero } from '../../components/PageHero';
 import { Button } from '../../components/ui/button';
 import { apiRequest } from '../../lib/api-client';
 
@@ -38,23 +39,23 @@ export default function AboutPage() {
   const about = data?.data;
 
   return (
-    <div className="mx-auto w-11/12 max-w-[1440px] space-y-8 px-4 py-10 sm:px-6">
+    <div className="bg-[#F8FAFC] pb-16">
       <Helmet>
-        <title>{about?.seoTitle || 'About Us'} â€” StudySphere</title>
+        <title>{about?.seoTitle || 'About Us'} — StudySphere</title>
         {about?.seoDescription && <meta name="description" content={about.seoDescription} />}
       </Helmet>
 
-      <div className="space-y-2 border-b border-zinc-200 pb-6">
-        <span className="text-xs font-semibold uppercase tracking-wider text-teal-700">
-          Our Consultancy
-        </span>
-        <h1 className="font-display text-3xl font-bold tracking-tight text-zinc-950">
-          {about?.whoWeAreTitle || 'About StudySphere'}
-        </h1>
-        <p className="whitespace-pre-wrap text-base leading-relaxed text-zinc-700">
-          {about?.whoWeAreBody}
-        </p>
-      </div>
+      <PageHero
+        eyebrow={
+          <>
+            <Compass className="h-3.5 w-3.5" /> Our Consultancy
+          </>
+        }
+        title={about?.whoWeAreTitle || 'About StudySphere'}
+        subtitle={about?.whoWeAreBody}
+      />
+
+      <div className="mx-auto w-11/12 max-w-[1440px] space-y-8 pt-10">
 
       <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
         {about?.establishmentStory && (
@@ -97,6 +98,7 @@ export default function AboutPage() {
           </Button>
         </Link>
       </div>
+    </div>
     </div>
   );
 }

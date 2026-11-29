@@ -262,7 +262,8 @@ export default function UniversityDetailPage() {
       </Helmet>
 
       {/* Navy-to-Teal Hero Section */}
-      <section className="relative flex min-h-[360px] w-full items-end overflow-hidden bg-gradient-to-br from-[#09090B] via-[#0B1F3A] to-[#0D9488] sm:min-h-[420px]">
+      {/* Navy-to-Teal Gradient Hero */}
+      <section className="relative flex min-h-[300px] w-full items-end overflow-hidden rounded-b-3xl bg-gradient-to-br from-[#09090B] via-[#0B1F3A] to-[#0D9488] shadow-sm sm:min-h-[350px] sm:rounded-b-[2rem]">
         {u.imageUrl && (
           <img
             src={u.imageUrl}
@@ -290,7 +291,7 @@ export default function UniversityDetailPage() {
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.35, ease: 'easeOut' }}
-          className="relative z-10 mx-auto w-11/12 max-w-[1440px] pb-10 pt-28"
+          className="relative z-10 mx-auto w-11/12 max-w-[1440px] pb-8 pt-20 sm:pb-10 sm:pt-24"
         >
           <div className="mb-4 flex flex-wrap items-center gap-1.5 text-sm text-white/80">
             <Link

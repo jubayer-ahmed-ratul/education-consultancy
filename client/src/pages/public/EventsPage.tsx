@@ -3,8 +3,8 @@ import { keepPreviousData, useQuery, useQueryClient } from '@tanstack/react-quer
 import { Calendar, MapPin } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
+import { PageHero } from '../../components/PageHero';
 import { Badge } from '../../components/ui/badge';
-import { Tabs, TabsList, TabsTrigger } from '../../components/ui/tabs';
 import { apiRequest } from '../../lib/api-client';
 import {
   DEFAULT_EVENT_IMAGE,
@@ -41,28 +41,39 @@ export default function EventsPage() {
   });
 
   return (
-    <div className="mx-auto w-11/12 max-w-[1440px] space-y-8 pt-28 pb-16">
+    <div className="bg-[#F8FAFC] pb-16">
       <Helmet>
         <title>Events &amp; Fairs — StudySphere</title>
       </Helmet>
 
-      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-zinc-200 pb-6">
-        <div>
-          <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-teal-700">
+      <PageHero
+        eyebrow={
+          <>
             <Calendar className="h-3.5 w-3.5" /> Admissions Calendar
-          </span>
-          <h1 className="mt-1 font-display text-3xl font-bold tracking-tight text-zinc-950">
-            Educational Events &amp; Expos
-          </h1>
+          </>
+        }
+        title="Educational Events & Expos"
+        subtitle="Join university admission expos, SOP masterclasses, and visa briefings in Dhaka or online."
+      >
+        <div className="flex flex-wrap gap-2">
+          {(['all', 'upcoming', 'past'] as const).map((tab) => (
+            <button
+              key={tab}
+              type="button"
+              onClick={() => setFilter(tab)}
+              className={`rounded-full px-4 py-1.5 text-xs font-semibold capitalize transition-colors cursor-pointer ${
+                filter === tab
+                  ? 'bg-teal-600 text-white shadow-xs'
+                  : 'bg-white/10 text-white/85 ring-1 ring-white/20 hover:bg-white/20 hover:text-white'
+              }`}
+            >
+              {tab}
+            </button>
+          ))}
         </div>
-        <Tabs value={filter} onValueChange={(v) => setFilter(v as 'all' | 'upcoming' | 'past')}>
-          <TabsList>
-            <TabsTrigger value="all">All</TabsTrigger>
-            <TabsTrigger value="upcoming">Upcoming</TabsTrigger>
-            <TabsTrigger value="past">Past</TabsTrigger>
-          </TabsList>
-        </Tabs>
-      </div>
+      </PageHero>
+
+      <div className="mx-auto w-11/12 max-w-[1440px] py-10">
 
       {isLoading ? (
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
@@ -122,6 +133,7 @@ export default function EventsPage() {
           })}
         </div>
       )}
+    </div>
     </div>
   );
 }
