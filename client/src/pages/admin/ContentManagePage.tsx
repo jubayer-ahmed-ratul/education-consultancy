@@ -1,5 +1,4 @@
 import {
-  ArrowRight,
   Award,
   BookOpen,
   Building2,
@@ -123,41 +122,14 @@ export default function ContentManagePage() {
             <Link
               key={page.key}
               to={`/admin/content/${page.key}`}
-              className="group flex flex-col justify-between rounded-2xl bg-white p-6 ring-1 ring-zinc-950/10 transition-all hover:shadow-md hover:ring-teal-600/40"
+              className="group flex items-center gap-4 rounded-2xl bg-white p-6 ring-1 ring-zinc-950/10 transition-all hover:shadow-md hover:ring-teal-600/40"
             >
-              <div className="space-y-3.5">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-teal-50 text-teal-600 transition-colors group-hover:bg-teal-600 group-hover:text-white">
-                    <Icon className="h-5 w-5" />
-                  </span>
-                  <span className="rounded-full bg-zinc-100 px-2.5 py-0.5 font-mono text-[11px] font-medium text-zinc-600">
-                    {page.route}
-                  </span>
-                </div>
-
-                <div>
-                  <h2 className="font-display text-lg font-bold text-zinc-950 group-hover:text-teal-700">
-                    {page.name}
-                  </h2>
-                  <p className="mt-1 text-xs leading-relaxed text-zinc-600">{page.summary}</p>
-                </div>
-
-                <div className="flex flex-wrap gap-1.5 pt-1">
-                  {page.sections.map((sec) => (
-                    <span
-                      key={sec}
-                      className="rounded-md bg-zinc-50 px-2 py-0.5 text-[11px] font-medium text-zinc-700 ring-1 ring-zinc-950/5"
-                    >
-                      {sec}
-                    </span>
-                  ))}
-                </div>
-              </div>
-
-              <div className="mt-5 flex items-center gap-1.5 border-t border-zinc-100 pt-4 text-xs font-semibold text-teal-600 transition-transform group-hover:translate-x-0.5">
-                <span>Manage Page Content</span>
-                <ArrowRight className="h-3.5 w-3.5" />
-              </div>
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-teal-50 text-teal-600 transition-colors group-hover:bg-teal-600 group-hover:text-white">
+                <Icon className="h-5 w-5" />
+              </span>
+              <h2 className="font-display text-lg font-bold text-zinc-950 group-hover:text-teal-700">
+                {page.name}
+              </h2>
             </Link>
           );
         })}
