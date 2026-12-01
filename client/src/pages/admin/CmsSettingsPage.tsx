@@ -120,8 +120,7 @@ export default function CmsSettingsPage({
     setActiveTab(mode === 'pages' ? PAGE_TABS[0].key : SETTINGS_TABS[0].key);
     setEditingPageItem(false);
   }, [mode, singletonKey]);
-  const [jsonText, setJsonText] = useState('{}');
-  const [originalText, setOriginalText] = useState('{}');
+  const [originalObj, setOriginalObj] = useState<Record<string, unknown>>({});
   const [formObj, setFormObj] = useState<Record<string, unknown>>({});
 
   const { data, isLoading } = useQuery({
@@ -135,17 +134,12 @@ export default function CmsSettingsPage({
         activeTab === 'hero-stats' && Array.isArray(data.data)
           ? { stats: data.data }
           : ((data.data ?? {}) as Record<string, unknown>);
-      const formatted = JSON.stringify(baseObj, null, 2);
-      setJsonText(formatted);
-      setOriginalText(formatted);
+      setOriginalObj(baseObj);
       setFormObj(baseObj);
     }
   }, [data, activeTab]);
 
-  const isVisualTab = activeTab === 'about-page' || activeTab === 'contact-page';
-  const isDirty = isVisualTab
-    ? JSON.stringify(formObj) !== JSON.stringify(JSON.parse(originalText || '{}'))
-    : jsonText !== originalText;
+  const isDirty = JSON.stringify(formObj) !== JSON.stringify(originalObj);
 
   const saveMutation = useMutation({
     mutationFn: (payload: unknown) =>
@@ -154,10 +148,10 @@ export default function CmsSettingsPage({
         body: JSON.stringify(payload),
       }),
     onSuccess: (_res, payload) => {
-      const formatted = JSON.stringify(payload, null, 2);
-      setOriginalText(formatted);
-      setJsonText(formatted);
-      addToast('success', `Saved ${activeTab} settings.`);
+      const savedObj = (payload ?? {}) as Record<string, unknown>;
+      setOriginalObj(savedObj);
+      setFormObj(savedObj);
+      addToast('success', 'Saved successfully.');
       void queryClient.invalidateQueries({ queryKey: queryKeys.cms.section(`singleton:${activeTab}`) });
       void queryClient.invalidateQueries({ queryKey: queryKeys.cms.publicBundle });
       if (activeTab === 'about-page') {
@@ -178,20 +172,6 @@ export default function CmsSettingsPage({
     },
   });
 
-  function handleJsonSubmit(e: FormEvent) {
-    e.preventDefault();
-    try {
-      const parsed = JSON.parse(jsonText) as Record<string, unknown>;
-      delete parsed.id;
-      delete parsed.key;
-      delete parsed.singletonKey;
-      delete parsed.updatedAt;
-      saveMutation.mutate(parsed);
-    } catch {
-      addToast('error', 'Invalid JSON syntax. Please check your formatting.');
-    }
-  }
-
   function handleVisualSubmit(e: FormEvent) {
     e.preventDefault();
     const payload = { ...formObj };
@@ -199,6 +179,14 @@ export default function CmsSettingsPage({
     delete payload.key;
     delete payload.singletonKey;
     delete payload.updatedAt;
+    if (activeTab === 'hero-stats' && Array.isArray(payload.stats)) {
+      payload.stats = (payload.stats as Array<Record<string, unknown>>).map((s, idx) => ({
+        order: idx + 1,
+        label: String(s.label ?? ''),
+        value: String(s.value ?? ''),
+        suffix: s.suffix ? String(s.suffix) : null,
+      }));
+    }
     saveMutation.mutate(payload);
   }
 
@@ -771,23 +759,552 @@ export default function CmsSettingsPage({
                     </Button>
                   </div>
                 </form>
-              ) : (
-                <form onSubmit={handleJsonSubmit} className="space-y-4">
-                  <Textarea
-                    rows={18}
-                    value={jsonText}
-                    onChange={(e) => setJsonText(e.target.value)}
-                    className="bg-gray-50 font-mono text-xs"
-                  />
-                  <div className="flex justify-end gap-2">
-                    {isDirty && (
-                      <Button type="button" variant="secondary" onClick={() => setJsonText(originalText)}>
-                        Discard
+              ) : activeTab === 'hero-content' ? (
+                <form onSubmit={handleVisualSubmit} className="space-y-6">
+                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                    <div className="space-y-1.5">
+                      <label className="text-xs font-semibold text-gray-700">Main Headline *</label>
+                      <Input
+                        required
+                        placeholder="Your Gateway to Global Education"
+                        value={strField('heading')}
+                        onChange={(e) => setField('heading', e.target.value)}
+                      />
+                    </div>
+                    <div className="space-y-1.5">
+                      <label className="text-xs font-semibold text-gray-700">Eyebrow / Subheading</label>
+                      <Input
+                        placeholder="Trusted Admissions & Visa Advisory"
+                        value={strField('subheading')}
+                        onChange={(e) => setField('subheading', e.target.value)}
+                      />
+                    </div>
+                  </div>
+
+                  <div className="space-y-1.5">
+                    <label className="text-xs font-semibold text-gray-700">Hero Description</label>
+                    <Textarea
+                      rows={3}
+                      placeholder="Short introduction below the main headline..."
+                      value={strField('description')}
+                      onChange={(e) => setField('description', e.target.value)}
+                    />
+                  </div>
+
+                  <div className="space-y-4 rounded-xl border border-gray-200 p-4">
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <h3 className="text-sm font-bold text-gray-950">Hero Background Slides</h3>
+                        <p className="text-xs text-gray-500">Up to 5 featured banner images</p>
+                      </div>
+                      <Button
+                        type="button"
+                        variant="secondary"
+                        size="sm"
+                        disabled={arrField<Record<string, string>>('slides').length >= 5}
+                        onClick={() =>
+                          setField('slides', [
+                            ...arrField<Record<string, string>>('slides'),
+                            { imageUrl: '', title: '', subtitle: '' },
+                          ])
+                        }
+                      >
+                        <Plus className="h-3.5 w-3.5" /> Add Slide
                       </Button>
-                    )}
+                    </div>
+
+                    <div className="space-y-4">
+                      {arrField<{ imageUrl: string; title?: string; subtitle?: string }>('slides').map(
+                        (slide, idx) => (
+                          <div key={idx} className="space-y-3 rounded-xl bg-gray-50 p-4 ring-1 ring-gray-200">
+                            <div className="flex items-center justify-between">
+                              <span className="text-xs font-bold text-gray-600">Slide #{idx + 1}</span>
+                              <div className="flex items-center gap-1">
+                                <Button
+                                  type="button"
+                                  variant="ghost"
+                                  size="sm"
+                                  disabled={idx === 0}
+                                  onClick={() => {
+                                    const next = [...arrField<Record<string, string>>('slides')];
+                                    [next[idx - 1], next[idx]] = [next[idx]!, next[idx - 1]!];
+                                    setField('slides', next);
+                                  }}
+                                >
+                                  <ArrowUp className="h-3.5 w-3.5" />
+                                </Button>
+                                <Button
+                                  type="button"
+                                  variant="ghost"
+                                  size="sm"
+                                  disabled={idx === arrField('slides').length - 1}
+                                  onClick={() => {
+                                    const next = [...arrField<Record<string, string>>('slides')];
+                                    [next[idx], next[idx + 1]] = [next[idx + 1]!, next[idx]!];
+                                    setField('slides', next);
+                                  }}
+                                >
+                                  <ArrowDown className="h-3.5 w-3.5" />
+                                </Button>
+                                <Button
+                                  type="button"
+                                  variant="ghost"
+                                  size="sm"
+                                  onClick={() =>
+                                    setField(
+                                      'slides',
+                                      arrField('slides').filter((_, i) => i !== idx),
+                                    )
+                                  }
+                                >
+                                  <Trash2 className="h-4 w-4 text-rose-600" />
+                                </Button>
+                              </div>
+                            </div>
+
+                            <ImageUploadField
+                              label="Slide Image"
+                              value={slide.imageUrl || ''}
+                              onChange={(u) => {
+                                const next = [...arrField<Record<string, string>>('slides')];
+                                next[idx] = { ...slide, imageUrl: u };
+                                setField('slides', next);
+                              }}
+                              purpose="cms-hero"
+                            />
+                            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                              <Input
+                                placeholder="Slide Title (optional)"
+                                value={slide.title || ''}
+                                onChange={(e) => {
+                                  const next = [...arrField<Record<string, string>>('slides')];
+                                  next[idx] = { ...slide, title: e.target.value };
+                                  setField('slides', next);
+                                }}
+                              />
+                              <Input
+                                placeholder="Slide Subtitle (optional)"
+                                value={slide.subtitle || ''}
+                                onChange={(e) => {
+                                  const next = [...arrField<Record<string, string>>('slides')];
+                                  next[idx] = { ...slide, subtitle: e.target.value };
+                                  setField('slides', next);
+                                }}
+                              />
+                            </div>
+                          </div>
+                        ),
+                      )}
+                    </div>
+                  </div>
+
+                  <div className="flex justify-end gap-2">
                     <Button type="submit" disabled={saveMutation.isPending}>
                       <Save className="h-3.5 w-3.5" />
-                      {saveMutation.isPending ? 'Saving...' : 'Save changes'}
+                      {saveMutation.isPending ? 'Saving...' : 'Save Changes'}
+                    </Button>
+                  </div>
+                </form>
+              ) : activeTab === 'hero-stats' ? (
+                <form onSubmit={handleVisualSubmit} className="space-y-5">
+                  <p className="text-xs text-gray-600">
+                    Manage the 4 animated impact counters displayed in the Home hero section.
+                  </p>
+                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                    {arrField<{ order?: number; value: string; suffix?: string | null; label: string }>(
+                      'stats',
+                    ).map((st, idx) => (
+                      <div key={idx} className="space-y-3 rounded-xl bg-gray-50 p-4 ring-1 ring-gray-200">
+                        <div className="flex items-center justify-between">
+                          <span className="text-xs font-bold text-gray-600">Counter #{idx + 1}</span>
+                          <div className="flex items-center gap-1">
+                            <Button
+                              type="button"
+                              variant="ghost"
+                              size="sm"
+                              disabled={idx === 0}
+                              onClick={() => {
+                                const next = [...arrField<Record<string, unknown>>('stats')];
+                                [next[idx - 1], next[idx]] = [next[idx]!, next[idx - 1]!];
+                                setField('stats', next);
+                              }}
+                            >
+                              <ArrowUp className="h-3.5 w-3.5" />
+                            </Button>
+                            <Button
+                              type="button"
+                              variant="ghost"
+                              size="sm"
+                              disabled={idx === arrField('stats').length - 1}
+                              onClick={() => {
+                                const next = [...arrField<Record<string, unknown>>('stats')];
+                                [next[idx], next[idx + 1]] = [next[idx + 1]!, next[idx]!];
+                                setField('stats', next);
+                              }}
+                            >
+                              <ArrowDown className="h-3.5 w-3.5" />
+                            </Button>
+                          </div>
+                        </div>
+                        <div className="grid grid-cols-2 gap-3">
+                          <div className="space-y-1">
+                            <label className="text-[11px] font-semibold text-gray-700">Value *</label>
+                            <Input
+                              required
+                              placeholder="98"
+                              value={st.value || ''}
+                              onChange={(e) => {
+                                const next = [...arrField<Record<string, unknown>>('stats')];
+                                next[idx] = { ...st, value: e.target.value };
+                                setField('stats', next);
+                              }}
+                            />
+                          </div>
+                          <div className="space-y-1">
+                            <label className="text-[11px] font-semibold text-gray-700">Suffix</label>
+                            <Input
+                              placeholder="+ or %"
+                              value={st.suffix || ''}
+                              onChange={(e) => {
+                                const next = [...arrField<Record<string, unknown>>('stats')];
+                                next[idx] = { ...st, suffix: e.target.value || null };
+                                setField('stats', next);
+                              }}
+                            />
+                          </div>
+                        </div>
+                        <div className="space-y-1">
+                          <label className="text-[11px] font-semibold text-gray-700">Label *</label>
+                          <Input
+                            required
+                            placeholder="Visa Success Rate"
+                            value={st.label || ''}
+                            onChange={(e) => {
+                              const next = [...arrField<Record<string, unknown>>('stats')];
+                              next[idx] = { ...st, label: e.target.value };
+                              setField('stats', next);
+                            }}
+                          />
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                  <div className="flex justify-end gap-2">
+                    <Button type="submit" disabled={saveMutation.isPending}>
+                      <Save className="h-3.5 w-3.5" />
+                      {saveMutation.isPending ? 'Saving...' : 'Save Changes'}
+                    </Button>
+                  </div>
+                </form>
+              ) : activeTab === 'about' ? (
+                <form onSubmit={handleVisualSubmit} className="space-y-6">
+                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                    <div className="space-y-1.5">
+                      <label className="text-xs font-semibold text-gray-700">Section Heading *</label>
+                      <Input
+                        required
+                        value={strField('heading')}
+                        onChange={(e) => setField('heading', e.target.value)}
+                      />
+                    </div>
+                    <div className="space-y-1.5">
+                      <label className="text-xs font-semibold text-gray-700">Highlight Title</label>
+                      <Input
+                        value={strField('highlightTitle')}
+                        onChange={(e) => setField('highlightTitle', e.target.value)}
+                      />
+                    </div>
+                    <div className="space-y-1.5">
+                      <label className="text-xs font-semibold text-gray-700">Experience Badge</label>
+                      <Input
+                        value={strField('yearsBadgeText')}
+                        onChange={(e) => setField('yearsBadgeText', e.target.value)}
+                      />
+                    </div>
+                    <div className="grid grid-cols-2 gap-3">
+                      <div className="space-y-1.5">
+                        <label className="text-xs font-semibold text-gray-700">Button Text</label>
+                        <Input
+                          value={strField('buttonText')}
+                          onChange={(e) => setField('buttonText', e.target.value)}
+                        />
+                      </div>
+                      <div className="space-y-1.5">
+                        <label className="text-xs font-semibold text-gray-700">Button Link</label>
+                        <Input
+                          value={strField('buttonLink')}
+                          onChange={(e) => setField('buttonLink', e.target.value)}
+                        />
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="space-y-3 rounded-xl border border-gray-200 p-4">
+                    <div className="flex items-center justify-between">
+                      <h3 className="text-sm font-bold text-gray-950">Body Paragraphs</h3>
+                      <Button
+                        type="button"
+                        variant="secondary"
+                        size="sm"
+                        onClick={() =>
+                          setField('bodyParagraphs', [...arrField<string>('bodyParagraphs'), ''])
+                        }
+                      >
+                        <Plus className="h-3.5 w-3.5" /> Add Paragraph
+                      </Button>
+                    </div>
+                    <div className="space-y-2">
+                      {arrField<string>('bodyParagraphs').map((para, idx) => (
+                        <div key={idx} className="flex items-start gap-2">
+                          <Textarea
+                            rows={2}
+                            value={para}
+                            onChange={(e) => {
+                              const next = [...arrField<string>('bodyParagraphs')];
+                              next[idx] = e.target.value;
+                              setField('bodyParagraphs', next);
+                            }}
+                          />
+                          <Button
+                            type="button"
+                            variant="ghost"
+                            size="sm"
+                            onClick={() =>
+                              setField(
+                                'bodyParagraphs',
+                                arrField<string>('bodyParagraphs').filter((_, i) => i !== idx),
+                              )
+                            }
+                          >
+                            <Trash2 className="h-4 w-4 text-rose-600" />
+                          </Button>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+                    <ImageUploadField
+                      label="Main Collage Image"
+                      value={strField('mainImageUrl')}
+                      onChange={(u) => setField('mainImageUrl', u)}
+                      purpose="cms-about"
+                    />
+                    <ImageUploadField
+                      label="Top Right Image"
+                      value={strField('topRightImageUrl')}
+                      onChange={(u) => setField('topRightImageUrl', u)}
+                      purpose="cms-about"
+                    />
+                    <ImageUploadField
+                      label="Bottom Right Image"
+                      value={strField('bottomRightImageUrl')}
+                      onChange={(u) => setField('bottomRightImageUrl', u)}
+                      purpose="cms-about"
+                    />
+                  </div>
+
+                  <div className="flex justify-end gap-2">
+                    <Button type="submit" disabled={saveMutation.isPending}>
+                      <Save className="h-3.5 w-3.5" />
+                      {saveMutation.isPending ? 'Saving...' : 'Save Changes'}
+                    </Button>
+                  </div>
+                </form>
+              ) : activeTab === 'footer' ? (
+                <form onSubmit={handleVisualSubmit} className="space-y-5">
+                  <div className="space-y-1.5">
+                    <label className="text-xs font-semibold text-gray-700">
+                      Featured Country Slugs (up to 6, comma-separated)
+                    </label>
+                    <Input
+                      placeholder="united-kingdom, canada, australia, united-states, germany"
+                      value={arrField<string>('featuredCountrySlugs').join(', ')}
+                      onChange={(e) =>
+                        setField(
+                          'featuredCountrySlugs',
+                          e.target.value
+                            .split(',')
+                            .map((s) => s.trim())
+                            .filter(Boolean)
+                            .slice(0, 6),
+                        )
+                      }
+                    />
+                  </div>
+
+                  <div className="space-y-3 rounded-xl border border-gray-200 p-4">
+                    <h3 className="text-sm font-bold text-gray-950">Social Media Links</h3>
+                    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                      {(['facebook', 'instagram', 'linkedin', 'youtube'] as const).map((net) => {
+                        const links = (formObj.socialLinks ?? {}) as Record<string, string>;
+                        return (
+                          <div key={net} className="space-y-1">
+                            <label className="text-xs font-semibold capitalize text-gray-700">
+                              {net} URL
+                            </label>
+                            <Input
+                              type="url"
+                              placeholder={`https://${net}.com/studysphere`}
+                              value={links[net] || ''}
+                              onChange={(e) =>
+                                setField('socialLinks', {
+                                  ...links,
+                                  [net]: e.target.value,
+                                })
+                              }
+                            />
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </div>
+
+                  <div className="flex justify-end gap-2">
+                    <Button type="submit" disabled={saveMutation.isPending}>
+                      <Save className="h-3.5 w-3.5" />
+                      {saveMutation.isPending ? 'Saving...' : 'Save Changes'}
+                    </Button>
+                  </div>
+                </form>
+              ) : activeTab === 'whatsapp' ? (
+                <form onSubmit={handleVisualSubmit} className="space-y-5">
+                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                    <div className="space-y-1.5">
+                      <label className="text-xs font-semibold text-gray-700">
+                        WhatsApp Phone Number *
+                      </label>
+                      <Input
+                        required
+                        placeholder="+8801711000123"
+                        value={strField('phoneNumber')}
+                        onChange={(e) => setField('phoneNumber', e.target.value)}
+                      />
+                    </div>
+                    <div className="space-y-1.5">
+                      <label className="text-xs font-semibold text-gray-700">
+                        Default Pre-filled Message
+                      </label>
+                      <Input
+                        placeholder="Hello StudySphere, I would like study abroad guidance."
+                        value={strField('defaultMessage')}
+                        onChange={(e) => setField('defaultMessage', e.target.value)}
+                      />
+                    </div>
+                  </div>
+
+                  <label className="flex cursor-pointer items-center gap-2.5 rounded-xl bg-gray-50 p-4 text-sm font-medium ring-1 ring-gray-200">
+                    <input
+                      type="checkbox"
+                      checked={Boolean(formObj.isEnabled)}
+                      onChange={(e) => setField('isEnabled', e.target.checked)}
+                      className="h-4 w-4 accent-teal-600"
+                    />
+                    Enable Floating WhatsApp Icon Button on Public Site
+                  </label>
+
+                  <div className="flex justify-end gap-2">
+                    <Button type="submit" disabled={saveMutation.isPending}>
+                      <Save className="h-3.5 w-3.5" />
+                      {saveMutation.isPending ? 'Saving...' : 'Save Changes'}
+                    </Button>
+                  </div>
+                </form>
+              ) : activeTab === 'success-stories-page' ? (
+                <form onSubmit={handleVisualSubmit} className="space-y-5">
+                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                    <div className="space-y-1.5">
+                      <label className="text-xs font-semibold text-gray-700">Hero Heading *</label>
+                      <Input
+                        required
+                        value={strField('heroHeading')}
+                        onChange={(e) => setField('heroHeading', e.target.value)}
+                      />
+                    </div>
+                    <div className="space-y-1.5">
+                      <label className="text-xs font-semibold text-gray-700">CTA Heading</label>
+                      <Input
+                        value={strField('ctaHeading')}
+                        onChange={(e) => setField('ctaHeading', e.target.value)}
+                      />
+                    </div>
+                  </div>
+                  <div className="space-y-1.5">
+                    <label className="text-xs font-semibold text-gray-700">Hero Subtitle</label>
+                    <Textarea
+                      rows={2}
+                      value={strField('heroSubtitle')}
+                      onChange={(e) => setField('heroSubtitle', e.target.value)}
+                    />
+                  </div>
+                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                    <div className="space-y-1.5">
+                      <label className="text-xs font-semibold text-gray-700">CTA Button Text</label>
+                      <Input
+                        value={strField('ctaButtonText')}
+                        onChange={(e) => setField('ctaButtonText', e.target.value)}
+                      />
+                    </div>
+                    <div className="space-y-1.5">
+                      <label className="text-xs font-semibold text-gray-700">CTA Button Link</label>
+                      <Input
+                        value={strField('ctaButtonLink')}
+                        onChange={(e) => setField('ctaButtonLink', e.target.value)}
+                      />
+                    </div>
+                    <div className="space-y-1.5">
+                      <label className="text-xs font-semibold text-gray-700">SEO Title</label>
+                      <Input
+                        value={strField('seoTitle')}
+                        onChange={(e) => setField('seoTitle', e.target.value)}
+                      />
+                    </div>
+                    <div className="space-y-1.5">
+                      <label className="text-xs font-semibold text-gray-700">SEO Description</label>
+                      <Input
+                        value={strField('seoDescription')}
+                        onChange={(e) => setField('seoDescription', e.target.value)}
+                      />
+                    </div>
+                  </div>
+                  <div className="flex justify-end gap-2">
+                    <Button type="submit" disabled={saveMutation.isPending}>
+                      <Save className="h-3.5 w-3.5" />
+                      {saveMutation.isPending ? 'Saving...' : 'Save Changes'}
+                    </Button>
+                  </div>
+                </form>
+              ) : (
+                <form onSubmit={handleVisualSubmit} className="space-y-5">
+                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                    <div className="space-y-1.5">
+                      <label className="text-xs font-semibold text-gray-700">Gallery Heading *</label>
+                      <Input
+                        required
+                        value={strField('heading')}
+                        onChange={(e) => setField('heading', e.target.value)}
+                      />
+                    </div>
+                    <div className="space-y-1.5">
+                      <label className="text-xs font-semibold text-gray-700">CTA Button Text</label>
+                      <Input
+                        value={strField('ctaText')}
+                        onChange={(e) => setField('ctaText', e.target.value)}
+                      />
+                    </div>
+                  </div>
+                  <div className="space-y-1.5">
+                    <label className="text-xs font-semibold text-gray-700">Gallery Description</label>
+                    <Textarea
+                      rows={3}
+                      value={strField('description')}
+                      onChange={(e) => setField('description', e.target.value)}
+                    />
+                  </div>
+                  <div className="flex justify-end gap-2">
+                    <Button type="submit" disabled={saveMutation.isPending}>
+                      <Save className="h-3.5 w-3.5" />
+                      {saveMutation.isPending ? 'Saving...' : 'Save Changes'}
                     </Button>
                   </div>
                 </form>
