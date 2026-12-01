@@ -309,12 +309,7 @@ export default function CmsSettingsPage({
         <TabsContent value={activeTab}>
           <Card>
             <CardHeader className="flex-row items-center justify-between space-y-0">
-              <div>
-                <CardTitle className="capitalize">{activeTab.replace(/[-/]/g, ' ')}</CardTitle>
-                <CardDescription>
-                  Endpoint: <code>PUT /api/admin/content/{activeTab}</code>
-                </CardDescription>
-              </div>
+              <CardTitle className="capitalize">{activeTab.replace(/[-/]/g, ' ')}</CardTitle>
               {isDirty && <Badge variant="amber">Unsaved Changes</Badge>}
             </CardHeader>
             <CardContent>
