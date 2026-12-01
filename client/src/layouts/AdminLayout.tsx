@@ -79,21 +79,9 @@ const NAV_GROUPS: NavGroup[] = [
     ],
   },
   {
-    title: 'Academic Catalog',
-    items: [
-      { to: '/admin/countries', label: 'Countries', icon: Globe2, permission: 'countries:manage' },
-      { to: '/admin/universities', label: 'Universities', icon: Building2, permission: 'universities:manage' },
-    ],
-  },
-  {
     title: 'Content Manage',
     items: [
-      { to: '/admin/cms/pages', label: 'Content Manage', icon: FileText, permission: 'content:manage' },
-      { to: '/admin/cms/blogs', label: 'Blogs', icon: BookOpen, permission: 'content:manage' },
-      { to: '/admin/cms/events', label: 'Events', icon: Calendar, permission: 'content:manage' },
-      { to: '/admin/cms/success-stories', label: 'Success Stories', icon: Award, permission: 'content:manage' },
-      { to: '/admin/cms/gallery', label: 'Gallery', icon: Image, permission: 'content:manage' },
-      { to: '/admin/cms/sister-concerns', label: 'Sister Concerns', icon: Building2, permission: 'content:manage' },
+      { to: '/admin/content', label: 'Content Manage', icon: FileText, permission: 'content:manage' },
     ],
   },
   {

@@ -32,6 +32,8 @@ const UsersPage = lazyWithRetry(adminChunkLoaders.users);
 const ActivityLogsPage = lazyWithRetry(adminChunkLoaders.activityLogs);
 const CmsCollectionsPage = lazyWithRetry(adminChunkLoaders.cmsCollections);
 const CmsSettingsPage = lazyWithRetry(adminChunkLoaders.cmsSettings);
+const ContentManagePage = lazyWithRetry(adminChunkLoaders.contentManage);
+const ContentPageDetail = lazyWithRetry(adminChunkLoaders.contentPageDetail);
 
 function LazyFallback() {
   return <div className="p-6 text-sm text-zinc-600">Loading workspace...</div>;
@@ -169,6 +171,22 @@ export const router = createBrowserRouter([
         element: (
           <PermissionGuard permission="content:manage">
             <CmsCollectionsPage kind="sister-concerns" />
+          </PermissionGuard>
+        ),
+      },
+      {
+        path: 'content',
+        element: (
+          <PermissionGuard permission="content:manage">
+            <ContentManagePage />
+          </PermissionGuard>
+        ),
+      },
+      {
+        path: 'content/:pageKey',
+        element: (
+          <PermissionGuard permission="content:manage">
+            <ContentPageDetail />
           </PermissionGuard>
         ),
       },

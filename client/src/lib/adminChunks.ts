@@ -10,6 +10,8 @@ export const adminChunkLoaders = {
   activityLogs: () => import('../pages/admin/ActivityLogsPage'),
   cmsCollections: () => import('../pages/admin/CmsCollectionsPage'),
   cmsSettings: () => import('../pages/admin/CmsSettingsPage'),
+  contentManage: () => import('../pages/admin/ContentManagePage'),
+  contentPageDetail: () => import('../pages/admin/ContentPageDetail'),
 } as const;
 
 let allChunksPreloaded = false;
@@ -36,6 +38,10 @@ export function preloadAdminChunk(to: string): void {
     void adminChunkLoaders.users().catch(() => undefined);
   } else if (to.startsWith('/admin/activity-logs')) {
     void adminChunkLoaders.activityLogs().catch(() => undefined);
+  } else if (to.startsWith('/admin/content/')) {
+    void adminChunkLoaders.contentPageDetail().catch(() => undefined);
+  } else if (to === '/admin/content') {
+    void adminChunkLoaders.contentManage().catch(() => undefined);
   } else if (to === '/admin/cms/settings') {
     void adminChunkLoaders.cmsSettings().catch(() => undefined);
   } else if (to.startsWith('/admin/cms/')) {

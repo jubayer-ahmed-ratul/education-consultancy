@@ -73,7 +73,7 @@ const SETTINGS_TABS = [
   { key: 'whatsapp', label: 'WhatsApp Advisory' },
 ] as const;
 
-type SingletonKey =
+export type SingletonKey =
   | (typeof PAGE_TABS)[number]['key']
   | (typeof SETTINGS_TABS)[number]['key'];
 
@@ -96,17 +96,30 @@ interface CoreValue {
   description: string;
 }
 
-export default function CmsSettingsPage({ mode = 'settings' }: { mode?: 'pages' | 'settings' }) {
+export default function CmsSettingsPage({
+  mode = 'settings',
+  singletonKey,
+  hideHeader = false,
+}: {
+  mode?: 'pages' | 'settings';
+  singletonKey?: SingletonKey;
+  hideHeader?: boolean;
+}) {
   const tabs = mode === 'pages' ? PAGE_TABS : SETTINGS_TABS;
   const { addToast } = useToast();
   const queryClient = useQueryClient();
-  const [activeTab, setActiveTab] = useState<SingletonKey>(tabs[0].key);
-  const [editingPageItem, setEditingPageItem] = useState<boolean>(false);
+  const [activeTab, setActiveTab] = useState<SingletonKey>(singletonKey ?? tabs[0].key);
+  const [editingPageItem, setEditingPageItem] = useState<boolean>(Boolean(singletonKey));
 
   useEffect(() => {
+    if (singletonKey) {
+      setActiveTab(singletonKey);
+      setEditingPageItem(true);
+      return;
+    }
     setActiveTab(mode === 'pages' ? PAGE_TABS[0].key : SETTINGS_TABS[0].key);
     setEditingPageItem(false);
-  }, [mode]);
+  }, [mode, singletonKey]);
   const [jsonText, setJsonText] = useState('{}');
   const [originalText, setOriginalText] = useState('{}');
   const [formObj, setFormObj] = useState<Record<string, unknown>>({});
@@ -211,48 +224,52 @@ export default function CmsSettingsPage({ mode = 'settings' }: { mode?: 'pages' 
 
   return (
     <div className="space-y-5">
-      <Helmet>
-        <title>{mode === 'pages' ? 'Content Manage' : 'Site Settings'} — StudySphere Admin</title>
-      </Helmet>
+      {!hideHeader && (
+        <>
+          <Helmet>
+            <title>{mode === 'pages' ? 'Content Manage' : 'Site Settings'} — StudySphere Admin</title>
+          </Helmet>
 
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div className="space-y-1">
-          <div className="flex items-center gap-1.5 text-xs font-medium text-gray-500">
-            <span>{mode === 'pages' ? 'Content Manage' : 'Site Settings'}</span>
-            <ChevronRight className="h-3.5 w-3.5 text-gray-400" />
-            <span className="text-gray-900">
-              {mode === 'pages'
-                ? editingPageItem
-                  ? PAGE_TABS.find((t) => t.key === activeTab)?.label
-                  : 'All Page Sections'
-                : 'Global Settings'}
-            </span>
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div className="space-y-1">
+              <div className="flex items-center gap-1.5 text-xs font-medium text-gray-500">
+                <span>{mode === 'pages' ? 'Content Manage' : 'Site Settings'}</span>
+                <ChevronRight className="h-3.5 w-3.5 text-gray-400" />
+                <span className="text-gray-900">
+                  {mode === 'pages'
+                    ? editingPageItem
+                      ? PAGE_TABS.find((t) => t.key === activeTab)?.label
+                      : 'All Page Sections'
+                    : 'Global Settings'}
+                </span>
+              </div>
+              <h1 className="text-2xl font-bold tracking-tight text-gray-950">
+                {mode === 'pages' ? 'Content Manage' : 'Global Site Settings'}
+              </h1>
+            </div>
+            <div className="flex items-center gap-2">
+              {mode === 'pages' && editingPageItem && (
+                <Button
+                  variant="secondary"
+                  size="sm"
+                  onClick={() => setEditingPageItem(false)}
+                >
+                  <ArrowLeft className="h-3.5 w-3.5" /> Back to List
+                </Button>
+              )}
+              <Button
+                variant="secondary"
+                size="sm"
+                onClick={() => revalidateMutation.mutate()}
+                disabled={revalidateMutation.isPending}
+              >
+                <RefreshCw className="h-3.5 w-3.5 text-teal-600" />
+                {revalidateMutation.isPending ? 'Purging...' : 'Purge All Cache'}
+              </Button>
+            </div>
           </div>
-          <h1 className="text-2xl font-bold tracking-tight text-gray-950">
-            {mode === 'pages' ? 'Content Manage' : 'Global Site Settings'}
-          </h1>
-        </div>
-        <div className="flex items-center gap-2">
-          {mode === 'pages' && editingPageItem && (
-            <Button
-              variant="secondary"
-              size="sm"
-              onClick={() => setEditingPageItem(false)}
-            >
-              <ArrowLeft className="h-3.5 w-3.5" /> Back to List
-            </Button>
-          )}
-          <Button
-            variant="secondary"
-            size="sm"
-            onClick={() => revalidateMutation.mutate()}
-            disabled={revalidateMutation.isPending}
-          >
-            <RefreshCw className="h-3.5 w-3.5 text-teal-600" />
-            {revalidateMutation.isPending ? 'Purging...' : 'Purge All Cache'}
-          </Button>
-        </div>
-      </div>
+        </>
+      )}
 
       {mode === 'pages' && !editingPageItem ? (
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
