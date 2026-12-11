@@ -22,20 +22,24 @@ async function warmUpPublicCache(): Promise<void> {
   );
 }
 
-const server = app.listen(env.PORT, () => {
-  console.log(`[${env.APP_NAME}] Server listening on http://localhost:${env.PORT} (${env.NODE_ENV})`);
-  startCleanupJob();
-  void warmUpPublicCache();
-});
-
-async function shutdown(signal: string): Promise<void> {
-  console.log(`\n[Server] Received ${signal}. Shutting down gracefully...`);
-  stopCleanupJob();
-  server.close(async () => {
-    await prisma.$disconnect();
-    process.exit(0);
+if (!process.env.VERCEL) {
+  const server = app.listen(env.PORT, () => {
+    console.log(`[${env.APP_NAME}] Server listening on http://localhost:${env.PORT} (${env.NODE_ENV})`);
+    startCleanupJob();
+    void warmUpPublicCache();
   });
+
+  async function shutdown(signal: string): Promise<void> {
+    console.log(`\n[Server] Received ${signal}. Shutting down gracefully...`);
+    stopCleanupJob();
+    server.close(async () => {
+      await prisma.$disconnect();
+      process.exit(0);
+    });
+  }
+
+  process.on('SIGINT', () => void shutdown('SIGINT'));
+  process.on('SIGTERM', () => void shutdown('SIGTERM'));
 }
 
-process.on('SIGINT', () => void shutdown('SIGINT'));
-process.on('SIGTERM', () => void shutdown('SIGTERM'));
+export default app;

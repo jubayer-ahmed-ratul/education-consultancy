@@ -10,7 +10,7 @@ import { apiRoutes } from './routes';
 export function createApp() {
   const app = express();
 
-  if (env.TRUST_PROXY !== 'false') {
+  if (env.TRUST_PROXY !== 'false' || Boolean(process.env.VERCEL)) {
     app.set('trust proxy', 1);
   }
 

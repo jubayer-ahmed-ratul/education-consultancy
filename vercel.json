@@ -1,5 +1,5 @@
 {
-  "buildCommand": "npm run build:shared && npm run build --workspace=@studysphere/client",
+  "buildCommand": "npx prisma generate --schema=server/prisma/schema.prisma && npm run build",
   "outputDirectory": "client/dist",
   "headers": [
     {
@@ -24,7 +24,7 @@
   "rewrites": [
     {
       "source": "/api/(.*)",
-      "destination": "https://education-consultancy-ufew.onrender.com/api/$1"
+      "destination": "/api"
     },
     {
       "source": "/((?!assets/|api/).*)",

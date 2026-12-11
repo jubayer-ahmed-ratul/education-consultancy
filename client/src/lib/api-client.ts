@@ -1,10 +1,9 @@
 import type { ApiErrorDetail, ApiResponse, PaginationMeta } from '@studysphere/shared';
 
-const rawBaseUrl = import.meta.env.PROD
-  ? ''
-  : (import.meta.env.VITE_API_URL as string | undefined) ||
-    (import.meta.env.VITE_API_BASE_URL as string | undefined) ||
-    '';
+const rawBaseUrl =
+  (import.meta.env.VITE_API_URL as string | undefined) ||
+  (import.meta.env.VITE_API_BASE_URL as string | undefined) ||
+  '';
 const BASE_URL = rawBaseUrl.trim().replace(/\/+$/, '').replace(/\/api$/i, '');
 
 export class ApiClientError extends Error {
